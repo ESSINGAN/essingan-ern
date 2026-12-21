@@ -12,7 +12,10 @@ import (
 )
 
 // DefaultPartition is the Hub operated by SPITZKOP. A customer's own Management
-// Plane uses "essingan-<id>".
+// Plane uses "essingan-<id>". Partition returns it only while no partition is
+// configured, a transitional fallback.
+//
+// Deprecated: use Partition, configured at startup with FromEnv.
 const DefaultPartition = "essingan"
 
 // maxLength comes from the Ern schema of the Hub API contract.

@@ -57,7 +57,30 @@ p-01m6r2gsg0 13nqk8n
 
 ## Les partitions
 
-`essingan` (Hub de prod), `essingan-staging` (Hub bac à sable), `essingan-dev` (dev-001), et `essingan-<id>` pour une copie du plan de gestion chez un client (ADR-0051 D11).
+`essingan` (Hub de prod), `essingan-staging` (Hub bac à sable), `essingan-dev` (dev-001), et `essingan-<id>` pour une copie du plan de gestion chez un client (ADR-0051 D11). Dans les faits, dev-001 émet aujourd'hui `essingan` : IAM l'écrit dans son code (registre D167 (2)).
+
+### La partition d'un service
+
+**Ce que c'est.** La partition est le premier champ d'un ERN. Elle nomme un domaine de confiance souverain : le Hub ESSINGAN global est `essingan`, un Hub franchisé a la sienne, `essingan-<id>`.
+
+**Comment un service la recevra (proposé).** Le déploiement copiera la valeur `global.partition` du Hub dans chaque conteneur, sous le nom `ESSINGAN_PARTITION` (essingan-services-deploy, une PR à part). Le service appellera alors `ern.FromEnv()` une fois au démarrage et s'arrêtera si l'appel échoue ; les constructeurs (`NewAccount`, `NewProject`…) utilisent ensuite `ern.Partition()`. Tant que le déploiement ne fournit pas la variable, un service ne doit pas appeler `ern.FromEnv()`. Aujourd'hui, les services de tous les Hubs construisent leurs ERN avec `essingan`.
+
+```go
+func main() {
+	if err := ern.FromEnv(); err != nil {
+		log.Fatal(err) // ESSINGAN_PARTITION absente, vide ou invalide
+	}
+	// ...
+}
+```
+
+| Fonction | Rôle |
+|---|---|
+| `ern.FromEnv()` | Lit `ESSINGAN_PARTITION` ; renvoie une erreur si elle est absente, vide ou invalide |
+| `ern.Configure(p)` | Fixe la partition directement (tests) ; refuse une valeur vide ou invalide et garde la précédente ; peut être rappelée |
+| `ern.Partition()` | La partition configurée, ou la valeur de repli transitoire |
+
+**Transition.** Tant qu'un service n'appelle pas `ern.FromEnv()`, `ern.Partition()` renvoie `essingan` et écrit un seul avertissement par processus (`log/slog`). Cette valeur de repli et `ern.DefaultPartition`, obsolète, seront retirées quand tous les services configureront la partition (entrée PENDING du registre « One source of truth for the ERN partition », 21 déc. 2026, pas encore décidée). `e.InPartition(p)` ne change pas : elle place un ERN dans une autre partition, quelle que soit la configuration.
 
 ## Les fournisseurs cloud
 

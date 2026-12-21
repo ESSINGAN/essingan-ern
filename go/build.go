@@ -72,7 +72,7 @@ func (e ERN) InPartition(partition string) (ERN, error) {
 
 func build(want Pattern, e ERN) (ERN, error) {
 	if e.Partition == "" {
-		e.Partition = DefaultPartition
+		e.Partition = Partition()
 	}
 	got, err := e.classify()
 	if err != nil {
