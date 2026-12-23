@@ -139,11 +139,6 @@
     {"ern": "ern:essingan:partners::482019375521:link/pl-01jfc3d5e7g9h2j4", "why": "unknown service: the namespace is partner"},
     {"ern": "ern:essingan:norma:::standard/v1", "why": "Norma has no runtime namespace (ADR-0051 D13)"},
     {"ern": "ern:essingan:partner:scaleway-fr-par:482019375521:link/pl-01jfc3d5e7g9h2j4", "why": "a partner resource has no location"},
-    {"ern": "ern:essingan:spoke::482019375521:spoke/spk-01jes2w4y6a8c3d5", "why": "a Spoke without its home: the v0.1 E2 form, replaced by E11 (ADR-0075 D2)"},
-    {"ern": "ern:essingan:spoke:::spoke/spk-00000000000000mp", "why": "the managed Platform's Spoke without its home: replaced by E11 (ADR-0075 D2)"},
-    {"ern": "ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/p-01jes2w4y6a8c3d5", "why": "a Spoke's id is a spk- ERI"},
-    {"ern": "ern:essingan:spoke:scaleway-fr-par::spoke/spk-00000000000000mp/capacity-attachment/cat-01jf4x2n5r8t2y6c", "why": "a sub-resource of a Spoke lives in an account"},
-    {"ern": "ern:essingan:spoke:scaleway-fr-par:482019375521:managed-platform-tenancy/mpt-01jex6a8c2e4g7h9", "why": "only a Spoke carries a location among account-level resources"},
     {"ern": "ern:essingan:iam::4820193755211:user/u-01jcz7k2m9q4x8n2", "why": "13-digit account, from essingan-iam #129"},
     {"ern": "ern:essingan:iam::482019375521:user/u-01jcz7k2m9q4x8n2:x", "why": "a colon in the resource path, from essingan-iam #129"},
     {"ern": "ern:essingan:iam::482019375521:user", "why": "a type without an id, from essingan-iam #129"},
@@ -154,7 +149,12 @@
     {"ern": "ern:essingan:iam:::policy/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "why": "1025 characters: an ERN is at most 1024"},
     {"ern": "ern:essingan-:account::482019375521:account", "why": "`essingan-` without an id after the dash"},
     {"ern": "ern:essingan-dev-2:account::482019375521:account", "why": "the id after `essingan-` is [a-z0-9]+, with no second dash (Ern pattern of the Hub contract v0.1.1)"},
-    {"ern": "ern:essingan:iam::482019375521:user/u-01JCZ7K2M9Q4X8N2", "why": "an ERI is lowercase"}
+    {"ern": "ern:essingan:iam::482019375521:user/u-01JCZ7K2M9Q4X8N2", "why": "an ERI is lowercase"},
+    {"ern": "ern:essingan:spoke::482019375521:spoke/spk-01jes2w4y6a8c3d5", "why": "a Spoke without its home: the v0.1 E2 form, replaced by E11 (ADR-0075 D2)"},
+    {"ern": "ern:essingan:spoke:::spoke/spk-00000000000000mp", "why": "the managed Platform's Spoke without its home: replaced by E11 (ADR-0075 D2)"},
+    {"ern": "ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/p-01jes2w4y6a8c3d5", "why": "a Spoke's id is a spk- ERI"},
+    {"ern": "ern:essingan:spoke:scaleway-fr-par::spoke/spk-00000000000000mp/capacity-attachment/cat-01jf4x2n5r8t2y6c", "why": "a sub-resource of a Spoke lives in an account"},
+    {"ern": "ern:essingan:spoke:scaleway-fr-par:482019375521:managed-platform-tenancy/mpt-01jex6a8c2e4g7h9", "why": "only a Spoke carries a location among account-level resources"}
   ],
   "match": [
     {"pattern": "*", "ern": "ern:essingan:iam:::policy/SCUBuyer", "matches": true},

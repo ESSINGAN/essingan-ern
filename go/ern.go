@@ -47,9 +47,6 @@ const roleSession = "role-session"
 // and partnerprogram) is generated from Tabula's registry: see services in registry_gen.go and
 // registry/namespaces.yaml. A namespace is added there, never here.
 
-// spokeType is the resource type of a Spoke in the spoke namespace.
-const spokeType = "spoke"
-
 // IsService reports whether name is a service namespace of that list. Policy
 // actions (<service>:<Verb><Type>) use the same namespaces.
 func IsService(name string) bool { return services[name] }
@@ -165,6 +162,9 @@ func (e ERN) classify() (Pattern, error) {
 	}
 	return e.classifyInAccount(segs)
 }
+
+// spokeType is the resource type of a Spoke in the spoke namespace.
+const spokeType = "spoke"
 
 // classifySpoke handles E11, a Spoke: ern:<p>:spoke:<home>:<acct>:spoke/spk-….
 // Its home is its location for life (ADR-0035), so the location is required.
