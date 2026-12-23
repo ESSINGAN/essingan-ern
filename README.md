@@ -10,7 +10,7 @@
 | Function | Rule |
 |---|---|
 | **Build and parse** | `ern:<partition>:<service>:<location>:<account>:<resource-path>` and the ten patterns E1–E10 |
-| **Validate** | Partition `essingan`, `essingan-staging`, `essingan-dev` or `essingan-<id>` (D11). Service from the closed namespace list (Doc 73-01 §5). Location `<provider>-<region>`, the provider from the **open registry** (D7), given as data, never hard-coded. Account: 12 digits |
+| **Validate** | Partition `essingan`, `essingan-staging`, `essingan-dev` or `essingan-<id>` (D11). Service from the closed namespace list (Doc 73-01 §5, with `clavis` and `officina` of ADR-0051 D13, and `partner` of ADR-0086, proposed). Location `<provider>-<region>`, the provider from the **open registry** (D7), given as data, never hard-coded. Account: 12 digits |
 | **Match** (policies only) | `*` and `?` inside one component or segment. `**` for any number of whole segments, only as the last element of a resource path (D10) |
 | **Create ERIs** | `<prefix>-` + the first 16 characters of a ULID, lowercased (10 of time, 6 of entropy). Time-sortable. A collision is caught by the owner's unique constraint and retried (D10) |
 

@@ -24,6 +24,7 @@ import ern "github.com/ESSINGAN/essingan-ern/go"
 | Comparer | `ern.Match(règle, nom)` | Dit si un nom correspond à une règle de droits |
 | Vérifier une règle | `ern.ValidatePattern(règle)` | Refuse une règle de droits que `Match` ne saurait pas lire, avant de l'enregistrer |
 | Lister les services | `ern.Services()`, `ern.IsService("iam")` | Les espaces de noms (`iam`, `account`, `scu`…), aussi ceux des actions `iam:CreateUser` |
+| Préfixes du programme partenaire | `ern.PrefixPartnerLink`, `ern.PartnerPrefixes()` | Les préfixes d'ERI des ressources partenaires (ADR-0086 D9, proposé) : `pp` profil, `pl` lien partenaire, `cl` lien de canal, `dl` enregistrement d'affaire, `prl` liste de prix de revente, `stm` relevé, `po` paiement, `opr` proposition de commande SCU |
 | Afficher un compte | `ern.DisplayAccountID("482019375521")` | Écrit `4820-1937-5521` pour les personnes |
 
 ```go

@@ -42,11 +42,14 @@ const (
 
 const roleSession = "role-session"
 
-// services is the closed list of Doc 73-01 §5 and ADR-0051 D8.
+// services is the closed list of Doc 73-01 §5 and ADR-0051 D8, with
+// clavis and officina (ADR-0051 D13) and partner, the partner programme of a
+// Hub (ADR-0086 D9, proposed; served behind the partner feature).
 var services = map[string]bool{
 	"account": true, "iam": true, "sts": true, "billing": true, "scu": true,
 	"spoke": true, "stif": true, "lithos": true, "arca": true, "veloce": true,
 	"specula": true, "sentis": true, "cno": true, "audit": true, "catalogue": true,
+	"clavis": true, "officina": true, "partner": true,
 }
 
 // IsService reports whether name is a service namespace of that list. Policy
