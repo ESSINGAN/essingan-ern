@@ -41,6 +41,12 @@ func NewProjectResource(service, location, account, org, project, resourceType, 
 	})
 }
 
+// NewSpoke builds E11, a Spoke, with its home as location: <provider>-<region>
+// or lithos-<site ERI>. account is empty only for the managed Platform's Spoke.
+func NewSpoke(location, account, id string) (ERN, error) {
+	return build(E11, ERN{Service: "spoke", Location: location, Account: account, Path: join(spokeType, id)})
+}
+
 // NewManaged builds E9, an object shared by every account, such as
 // iam:::policy/AdministratorAccess.
 func NewManaged(service, resourceType string, names ...string) (ERN, error) {

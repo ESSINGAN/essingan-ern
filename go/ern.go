@@ -38,6 +38,7 @@ const (
 	E8  Pattern = "E8"  // a sub-resource
 	E9  Pattern = "E9"  // an ESSINGAN-managed object, shared by every account
 	E10 Pattern = "E10" // a role session
+	E11 Pattern = "E11" // a Spoke, its home as location (ADR-0051 D14, ADR-0075 D2)
 )
 
 const roleSession = "role-session"
@@ -45,6 +46,9 @@ const roleSession = "role-session"
 // The closed list of service namespaces (Doc 73-01 §5; ADR-0051 D4, D8, D13; ADR-0086 D9, proposed, for partner
 // and partnerprogram) is generated from Tabula's registry: see services in registry_gen.go and
 // registry/namespaces.yaml. A namespace is added there, never here.
+
+// spokeType is the resource type of a Spoke in the spoke namespace.
+const spokeType = "spoke"
 
 // IsService reports whether name is a service namespace of that list. Policy
 // actions (<service>:<Verb><Type>) use the same namespaces.
@@ -141,6 +145,9 @@ func (e ERN) classify() (Pattern, error) {
 	if err != nil {
 		return "", err
 	}
+	if e.Service == "spoke" && segs[0] == spokeType {
+		return e.classifySpoke(segs)
+	}
 	if e.Account == "" {
 		return e.classifyManaged(segs)
 	}
@@ -157,6 +164,27 @@ func (e ERN) classify() (Pattern, error) {
 		return e.classifyInOrganization(segs[1:])
 	}
 	return e.classifyInAccount(segs)
+}
+
+// classifySpoke handles E11, a Spoke: ern:<p>:spoke:<home>:<acct>:spoke/spk-….
+// Its home is its location for life (ADR-0035), so the location is required.
+// The managed Platform's Spoke has no account (ADR-0075 D2). Its sub-resources
+// (capacity attachments, approvals, support access grants) are E8 and live in
+// an account.
+func (e ERN) classifySpoke(segs []string) (Pattern, error) {
+	if e.Location == "" {
+		return "", invalid("a Spoke's ERN carries its home as location (E11): %q", e.Path)
+	}
+	if len(segs) < 2 || !IsERIOf("spk", segs[1]) {
+		return "", invalid("path %q is not spoke/spk-…", e.Path)
+	}
+	switch {
+	case len(segs) == 2:
+		return E11, nil
+	case len(segs) == 4 && e.Account != "" && arePairs(segs):
+		return E8, nil
+	}
+	return "", invalid("path %q is not spoke/spk-… or one sub-resource of it in an account", e.Path)
 }
 
 // classifyManaged handles E9, the only form without an account.

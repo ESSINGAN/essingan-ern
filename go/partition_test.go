@@ -154,6 +154,7 @@ func TestBuildersUseConfiguredPartition(t *testing.T) {
 		},
 		"E9":  func() (ERN, error) { return NewManaged("iam", "policy", "AdministratorAccess") },
 		"E10": func() (ERN, error) { return NewRoleSession(acct, "Deployer", "ci-run-7731") },
+		"E11": func() (ERN, error) { return NewSpoke("scaleway-fr-par", acct, "spk-01jes2w4y6a8c3d5") },
 	}
 	for name, f := range built {
 		e, err := f()
