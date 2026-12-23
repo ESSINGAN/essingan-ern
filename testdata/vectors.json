@@ -30,6 +30,7 @@
     {"ern": "ern:essingan:billing::482019375521:statement/stm-01jfh7j9k3m5n6p8", "pattern": "E2"},
     {"ern": "ern:essingan:billing::482019375521:payout/po-01jfj8k2m4n6p7q9", "pattern": "E2"},
     {"ern": "ern:essingan:scu::482019375521:order-proposal/opr-01jfk9m3n5p7q8r2", "pattern": "E2"},
+    {"ern": "ern:essingan:partnerprogram::482019375521:change/chg-01jfq5r7s9t3v4w6", "pattern": "E2"},
 
     {"ern": "ern:essingan:account::482019375521:organization/o-01jd2v8k4m7q9x3a", "pattern": "E3"},
 

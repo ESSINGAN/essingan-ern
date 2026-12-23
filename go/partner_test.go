@@ -15,6 +15,7 @@ var partnerShapes = map[string]struct{ service, resourceType string }{
 	PrefixStatement:        {"billing", "statement"},
 	PrefixPayout:           {"billing", "payout"},
 	PrefixOrderProposal:    {"scu", "order-proposal"},
+	PrefixProgramChange:    {"partnerprogram", "change"},
 }
 
 // takenPrefixes are the ERI prefixes the Hub API contract, the other API
@@ -26,7 +27,7 @@ var takenPrefixes = []string{
 }
 
 func TestNewNamespaces(t *testing.T) {
-	for _, s := range []string{"partner", "clavis", "officina"} {
+	for _, s := range []string{"partner", "partnerprogram", "clavis", "officina"} {
 		if !IsService(s) {
 			t.Errorf("IsService(%q) = false", s)
 		}

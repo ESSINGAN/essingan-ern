@@ -25,6 +25,9 @@ const (
 	// An order proposal is its own SCU resource, not an SCU order: the order is
 	// created from it when the customer approves it.
 	PrefixOrderProposal = "opr"
+	// PrefixProgramChange: ern:<partition>:partnerprogram::<back-office-acct>:change/chg-… (E2),
+	// a change of the partner programme waiting for a second administrator.
+	PrefixProgramChange = "chg"
 )
 
 // PartnerPrefixes returns the ERI prefixes of the partner programme, in the
@@ -32,6 +35,6 @@ const (
 func PartnerPrefixes() []string {
 	return []string{
 		PrefixPartnerProfile, PrefixPartnerLink, PrefixChannelLink, PrefixDealRegistration,
-		PrefixResalePriceList, PrefixStatement, PrefixPayout, PrefixOrderProposal,
+		PrefixResalePriceList, PrefixStatement, PrefixPayout, PrefixOrderProposal, PrefixProgramChange,
 	}
 }
