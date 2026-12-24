@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "source": "Doc 73-01, ADR-0051 and the examples of hub-api.openapi.yaml",
+  "source": "Doc 73-01, ADR-0051, ADR-0086 D9 (proposed) and the examples of hub-api.openapi.yaml",
   "valid": [
     {"ern": "ern:essingan:account::482019375521:account", "pattern": "E1"},
     {"ern": "ern:essingan-acme01:account::482019375521:account", "pattern": "E1"},
@@ -22,6 +22,15 @@
     {"ern": "ern:essingan:spoke::482019375521:managed-platform-tenancy/mpt-01jex6a8c2e4g7h9", "pattern": "E2"},
     {"ern": "ern:essingan:spoke::482019375521:spoke/spk-01jes2w4y6a8c3d5", "pattern": "E2"},
     {"ern": "ern:essingan:catalogue::482019375521:room/rm-01jf4x2n5r8t2y6c", "pattern": "E2"},
+    {"ern": "ern:essingan:partner::482019375521:profile/pp-01jfb2c4d6e8g9h2", "pattern": "E2"},
+    {"ern": "ern:essingan:partner::482019375521:link/pl-01jfc3d5e7g9h2j4", "pattern": "E2"},
+    {"ern": "ern:essingan:partner::482019375521:channel-link/cl-01jfd4e6g8h2j3k5", "pattern": "E2"},
+    {"ern": "ern:essingan:partner::482019375521:deal/dl-01jfe5g7h9j3k4m6", "pattern": "E2"},
+    {"ern": "ern:essingan:partner::482019375521:price-list/prl-01jfg6h8j2k4m5n7", "pattern": "E2"},
+    {"ern": "ern:essingan:billing::482019375521:statement/stm-01jfh7j9k3m5n6p8", "pattern": "E2"},
+    {"ern": "ern:essingan:billing::482019375521:payout/po-01jfj8k2m4n6p7q9", "pattern": "E2"},
+    {"ern": "ern:essingan:scu::482019375521:order-proposal/opr-01jfk9m3n5p7q8r2", "pattern": "E2"},
+    {"ern": "ern:essingan:partnerprogram::482019375521:change/chg-01jfq5r7s9t3v4w6", "pattern": "E2"},
 
     {"ern": "ern:essingan:account::482019375521:organization/o-01jd2v8k4m7q9x3a", "pattern": "E3"},
 
@@ -43,6 +52,8 @@
     {"ern": "ern:essingan:scu::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/report/rep-01jer9v3x5z7b2c4", "pattern": "E7"},
     {"ern": "ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/credential/cred-01jeh2m4p6r8t3v5", "pattern": "E7"},
     {"ern": "ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/target/tg-01jf4x2n5r8t2y6d", "pattern": "E7"},
+    {"ern": "ern:essingan:clavis::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/code-read-grant/crg-01jfm2n4p6q8r9s3", "pattern": "E7"},
+    {"ern": "ern:essingan:officina:scaleway-fr-par:482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/repository/repo-01jfn3p5q7r9s2t4", "pattern": "E6"},
 
     {"ern": "ern:essingan:arca:scaleway-fr-par:482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/instance/db-01jf4x2n5r8t2y6c/database/ldb-01jf4x2n5r8t2y6d", "pattern": "E8"},
     {"ern": "ern:essingan:iam::482019375521:user/u-01jcz7k2m9q4x8n2/mfa-device/mfa-01jeg9k3n5p7r2t4", "pattern": "E8"},
@@ -55,6 +66,8 @@
     {"ern": "ern:essingan:catalogue:::artefact/arca/0.3.0", "pattern": "E9"},
     {"ern": "ern:essingan:spoke:::spoke/spk-00000000000000mp", "pattern": "E9"},
     {"ern": "ern:essingan:catalogue:::provider/hetzner", "pattern": "E9"},
+    {"ern": "ern:essingan:partner:::price-list/wholesale", "pattern": "E9"},
+    {"ern": "ern:essingan:clavis:::signing-key/release", "pattern": "E9"},
 
     {"ern": "ern:essingan:sts::482019375521:role-session/Deployer/ci-run-7731", "pattern": "E10"},
     {"ern": "ern:essingan:sts::482019375521:o-01jd2v8k4m7q9x3a/role-session/Deployer/ci-run-7731", "pattern": "E10"},
@@ -119,6 +132,9 @@
     {"ern": "ern:essingan:iam::482019375521", "why": "five components, from essingan-iam #129"},
     {"ern": "ern:other:iam::482019375521:user/u-01jcz7k2m9q4x8n2", "why": "unknown partition, from essingan-iam #129"},
     {"ern": "ern:essingan:unknown::482019375521:thing/t-01jcz7k2m9q4x8n2", "why": "unknown service, from essingan-iam #129"},
+    {"ern": "ern:essingan:partners::482019375521:link/pl-01jfc3d5e7g9h2j4", "why": "unknown service: the namespace is partner"},
+    {"ern": "ern:essingan:norma:::standard/v1", "why": "Norma has no runtime namespace (ADR-0051 D13)"},
+    {"ern": "ern:essingan:partner:scaleway-fr-par:482019375521:link/pl-01jfc3d5e7g9h2j4", "why": "a partner resource has no location"},
     {"ern": "ern:essingan:iam::4820193755211:user/u-01jcz7k2m9q4x8n2", "why": "13-digit account, from essingan-iam #129"},
     {"ern": "ern:essingan:iam::482019375521:user/u-01jcz7k2m9q4x8n2:x", "why": "a colon in the resource path, from essingan-iam #129"},
     {"ern": "ern:essingan:iam::482019375521:user", "why": "a type without an id, from essingan-iam #129"},
