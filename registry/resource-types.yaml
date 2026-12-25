@@ -176,6 +176,44 @@ resource_types:
      status: proposed, introduced_by: Lithos contract proposal v0.4 §3.3; Doc 73-07,
      example: 'ern:essingan:lithos::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/operation/op-01jg4x8n5r8t2y6g'}
 
+  # ── veloce (ADR-0090, proposed: the application contract and its attached resources) ───────────────────────
+  # An application is a project resource (Doc 82 §4 ruling 6). What it owns alone is a sub-resource; what several
+  # applications share is a project resource, attached to an application per environment, never copied.
+  # Hostname (ADR-0064), Volume (ADR-0062) and an access policy (Limen) are referenced by their owners' ERNs.
+  - {namespace: veloce, type: application, id_form: eri, eri_prefix: app, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0090 (proposed); Doc 82 §4 ruling 6", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f'}
+  - {namespace: veloce, type: component, id_form: eri, eri_prefix: cmp, patterns: [E8], parent: veloce/application,
+     lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); a deployable part: image, chart or function", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/component/cmp-01jg5a1b2c3d4e5g'}
+  - {namespace: veloce, type: environment, id_form: eri, eri_prefix: env, patterns: [E8], parent: veloce/application,
+     lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); an environment of one application, changed only by a typed delta", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/environment/env-01jg5a1b2c3d4e5h'}
+  - {namespace: veloce, type: config-set, id_form: eri, eri_prefix: cfs, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0090 (proposed); non-secret keys, attachable", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/config-set/cfs-01jg5a1b2c3d4e5j'}
+  - {namespace: veloce, type: secret-binding, id_form: eri, eri_prefix: sbd, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0090 (proposed); points to a Clavis secret, never holds its value", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/secret-binding/sbd-01jg5a1b2c3d4e5k'}
+  - {namespace: veloce, type: connectivity-rule, id_form: eri, eri_prefix: cnr, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0090 (proposed); default deny, an allowed flow", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/connectivity-rule/cnr-01jg5a1b2c3d4e5m'}
+  - {namespace: veloce, type: health-check, id_form: eri, eri_prefix: hck, patterns: [E8], parent: veloce/application,
+     lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); names its component", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/health-check/hck-01jg5a1b2c3d4e5n'}
+  - {namespace: veloce, type: route, id_form: eri, eri_prefix: rte, patterns: [E8], parent: veloce/application,
+     lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); publishes a component on a hostname", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/route/rte-01jg5a1b2c3d4e5p'}
+  - {namespace: veloce, type: attachment, id_form: eri, eri_prefix: ra, patterns: [E8], parent: veloce/application,
+     attaches: {from: [veloce/config-set, veloce/secret-binding, veloce/connectivity-rule, arca/instance], to: [veloce/application]},
+     lifecycle: attachment, status: proposed, introduced_by: "ADR-0090 (proposed); per environment, reversible (AT-1 to AT-8)",
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/attachment/ra-01jg5a1b2c3d4e5q'}
+  - {namespace: veloce, type: release, id_form: eri, eri_prefix: rel, patterns: [E8], parent: veloce/application,
+     lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); a version, its component digests, signed SBOM and source commit; immutable", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/release/rel-01jg5a1b2c3d4e5r'}
+  - {namespace: veloce, type: exposure, id_form: eri, eri_prefix: exp, patterns: [E8], parent: veloce/application,
+     lifecycle: exposure, status: proposed, introduced_by: "ADR-0090 (proposed); ADR-0094: the production opening of a release, its phase computed", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/exposure/exp-01jg5a1b2c3d4e5s'}
+  - {namespace: veloce, type: devbench, id_form: eri, eri_prefix: dvb, patterns: [E8], parent: veloce/application,
+     lifecycle: devbench, status: proposed, introduced_by: "ADR-0090 (proposed); the browser IDE of one person on one application, an ephemeral environment", 
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/devbench/dvb-01jg5a1b2c3d4e5t'}
+
   # ── arca ───────────────────────────────────────────────────────────────────────────────────────────────────
   - {namespace: arca, type: instance, id_form: eri, eri_prefix: db, patterns: [E6], lifecycle: shared,
      status: active, introduced_by: Doc 73-08,

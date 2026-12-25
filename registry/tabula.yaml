@@ -10,7 +10,7 @@
 # access levels, console labels) lives in the contract repository, not here.
 
 tabula:
-  version: 0.1.0
+  version: 0.2.0
   # proposed: written by ADR-0088 (PROPOSED); the namespaces and types it lists are those already decided, each
   # entry carrying its own status and the decision that introduced it.
   status: proposed
