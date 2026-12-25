@@ -1,0 +1,43 @@
+name: Tabula registry
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the registry and its generated files
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: registry/tool/go.mod
+          cache-dependency-path: registry/tool/go.sum
+      - name: Format
+        working-directory: registry/tool
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: Vet
+        working-directory: registry/tool
+        run: go vet ./...
+      - name: Shape of each file (CUE)
+        run: |
+          set -eu
+          cue="go run cuelang.org/go/cmd/cue@v0.17.1"
+          for pair in tabula:Tabula namespaces:Namespaces resource-types:ResourceTypes lifecycle:Lifecycle prefix-exceptions:PrefixExceptions; do
+            $cue vet -c registry/schema/tabula.cue "registry/${pair%%:*}.yaml" -d "#${pair##*:}"
+          done
+      - name: Cross-file rules and generated files (TAB-01 to TAB-12)
+        working-directory: registry/tool
+        run: go run . check
+      - name: Tool tests
+        working-directory: registry/tool
+        run: go test -race -count=1 ./...

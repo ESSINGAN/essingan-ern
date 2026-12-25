@@ -1,0 +1,79 @@
+# Tabula: the ESSINGAN ontology registry, its public identity core.
+#
+# Tabula is a standard and a registry, not a running brick: it has no service namespace, no database and no
+# runtime. This folder is its public core (ADR-0088, proposed): the partitions, the ERN patterns, the service
+# namespaces, the resource types with their ERI prefixes, and the shared lifecycle. Everything here is checked by
+# `make registry-check` and turned into code by `make registry` (registry/tool). Edit the YAML, never the
+# generated files.
+#
+# The private extension (relations between types, per-type phases in force, event types, actions and their
+# access levels, console labels) lives in the contract repository, not here.
+
+tabula:
+  version: 0.1.0
+  # proposed: written by ADR-0088 (PROPOSED); the namespaces and types it lists are those already decided, each
+  # entry carrying its own status and the decision that introduced it.
+  status: proposed
+
+# The first field of an ERN (ADR-0051 D2, D11).
+partitions:
+  rule: '^essingan(-[a-z0-9]+)?$'
+  values:
+    - name: essingan
+      meaning: the global ESSINGAN Hub, its managed Platform included
+      introduced_by: ADR-0051 D2
+    - name: essingan-<id>
+      meaning: a Hub run by another operator under its own authority, or a customer-cloned Management Plane
+      introduced_by: ADR-0051 D2, D11
+  note: >-
+    ADR-0051 D11 also reserves essingan-staging and essingan-dev for the sandbox and dev Hubs. A pending register
+    entry proposes to strike them (one partition per operator Hub); the rule above accepts both readings.
+
+# The normative ERN forms (ADR-0051 D4, D14; Doc 73-01 §4). A resource type names the pattern(s) its ERN follows.
+patterns:
+  - id: E1
+    form: 'ern:<partition>:account::<account>:account'
+    used_for: the account
+  - id: E2
+    form: 'ern:<partition>:<service>::<account>:<type>/<eri>'
+    used_for: an account-level resource
+  - id: E3
+    form: 'ern:<partition>:account::<account>:organization/o-<eri>'
+    used_for: an organization
+  - id: E4
+    form: 'ern:<partition>:<service>::<account>:o-<eri>/<type>/<eri>'
+    used_for: an organization-level resource
+  - id: E5
+    form: 'ern:<partition>:account::<account>:o-<eri>/project/p-<eri>'
+    used_for: a project
+  - id: E6
+    form: 'ern:<partition>:<service>:<location>:<account>:o-<eri>/p-<eri>/<type>/<eri>'
+    used_for: a project resource on a provider
+  - id: E7
+    form: 'ern:<partition>:<service>::<account>:o-<eri>/p-<eri>/<type>/<eri>'
+    used_for: a logical project resource
+  - id: E8
+    form: '<E2, E6, E7 or E11>/<sub-type>/<sub-eri>'
+    used_for: a sub-resource, which lives and dies with its parent
+  - id: E9
+    form: 'ern:<partition>:<service>:::<type>/<name>'
+    used_for: an ESSINGAN-managed object, shared by every account
+  - id: E10
+    form: 'ern:<partition>:sts::<account>:<path>/role-session/<role-name>/<session>'
+    used_for: a temporary session of an assumed role
+  - id: E11
+    form: 'ern:<partition>:spoke:<home-location>:<account>:spoke/spk-<eri>'
+    used_for: a Spoke, its home as location for life
+    introduced_by: ADR-0051 D14
+
+# Shared shapes: one resource shape that several services instantiate under their own namespace, with one ERI
+# prefix. A prefix belongs to exactly one resource type, or to exactly one shared shape (TAB-07).
+shapes:
+  - name: operation
+    eri_prefix: op
+    meaning: a long-running operation, polled until it ends (the Hub's Operation shape)
+    introduced_by: Doc 73-07 (Hub contract Operation)
+  - name: approval
+    eri_prefix: apr
+    meaning: a two-person approval of one action, one shape for every brick
+    introduced_by: D154 Q8

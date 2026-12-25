@@ -42,18 +42,9 @@ const (
 
 const roleSession = "role-session"
 
-// services is the closed list of Doc 73-01 §5 and ADR-0051 D8, with
-// clavis and officina (ADR-0051 D13), partner, the partner programme of a Hub
-// (ADR-0086 D9, proposed; served behind the partner feature), and
-// partnerprogram, the Hub operator's administration of that programme, kept
-// apart so that no customer wildcard on partner:* or billing:* reaches it
-// (engineering review of ADR-0086, B3).
-var services = map[string]bool{
-	"account": true, "iam": true, "sts": true, "billing": true, "scu": true,
-	"spoke": true, "stif": true, "lithos": true, "arca": true, "veloce": true,
-	"specula": true, "sentis": true, "cno": true, "audit": true, "catalogue": true,
-	"clavis": true, "officina": true, "partner": true, "partnerprogram": true,
-}
+// The closed list of service namespaces (Doc 73-01 §5; ADR-0051 D4, D8, D13; ADR-0086 D9, proposed, for partner
+// and partnerprogram) is generated from Tabula's registry: see services in registry_gen.go and
+// registry/namespaces.yaml. A namespace is added there, never here.
 
 // IsService reports whether name is a service namespace of that list. Policy
 // actions (<service>:<Verb><Type>) use the same namespaces.
