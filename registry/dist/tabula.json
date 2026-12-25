@@ -1,6 +1,6 @@
 {
   "tabula": {
-    "version": "0.3.0",
+    "version": "0.4.0",
     "status": "active"
   },
   "partitions": {
@@ -454,6 +454,19 @@
     },
     {
       "namespace": "iam",
+      "type": "application-client",
+      "id_form": "eri",
+      "eri_prefix": "apc",
+      "patterns": [
+        "E2"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0091 D4 (proposed); essingan-iam #262 (slice 1, behind IAM_APPLICATION_CLIENTS)",
+      "example": "ern:essingan:iam::482019375521:application-client/apc-01jg2m4p6r8t0v3f"
+    },
+    {
+      "namespace": "iam",
       "type": "role",
       "id_form": "eri",
       "eri_prefix": "r",
@@ -850,6 +863,71 @@
       "status": "active",
       "introduced_by": "Hub contract (a target credential); Doc 82 §4 ruling 3",
       "example": "ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/credential/cred-01jeh2m4p6r8t3v5"
+    },
+    {
+      "namespace": "stif",
+      "type": "blueprint",
+      "id_form": "eri",
+      "eri_prefix": "bp",
+      "patterns": [
+        "E2"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0089 (proposed); Doc 83 §4.1 (an account's blueprint; ESSINGAN's are catalogue names)",
+      "example": "ern:essingan:stif::482019375521:blueprint/bp-01jg2m4p6r8t0v3c"
+    },
+    {
+      "namespace": "stif",
+      "type": "rule-pack",
+      "id_form": "eri",
+      "eri_prefix": "rpk",
+      "patterns": [
+        "E2"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0089 (proposed); Doc 83 §4.1 (an account's rule pack; ESSINGAN's are catalogue names)",
+      "example": "ern:essingan:stif::482019375521:rule-pack/rpk-01jg2m4p6r8t0v3b"
+    },
+    {
+      "namespace": "stif",
+      "type": "governance-binding",
+      "id_form": "eri",
+      "eri_prefix": "gb",
+      "patterns": [
+        "E7"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0089 (proposed); Doc 83 §4.1 (one per project; carries the binding-level workload profile, ADR-0102)",
+      "example": "ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/governance-binding/gb-01jg2m4p6r8t0v2x"
+    },
+    {
+      "namespace": "stif",
+      "type": "derogation",
+      "id_form": "eri",
+      "eri_prefix": "drg",
+      "patterns": [
+        "E7"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0089 (proposed); Doc 83 §4.1",
+      "example": "ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/derogation/drg-01jg2m4p6r8t0v3d"
+    },
+    {
+      "namespace": "stif",
+      "type": "decision",
+      "id_form": "eri",
+      "eri_prefix": "dec",
+      "patterns": [
+        "E6"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0089 (proposed); Doc 83 §4.1 (a stored verdict: an admission refusal, an evaluation)",
+      "example": "ern:essingan:stif:scaleway-fr-par:482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/decision/dec-01jg2m4p6r8t0v3a"
     },
     {
       "namespace": "stif",
@@ -1832,6 +1910,268 @@
       ],
       "why": "IAM's service-account credential, STIF's target credential (Hub contract) and Clavis's credential inventory entry (ADR-0074 D3, phase P2, not built) all carry cred-. The STIF target credential moves to a prefix of its own (Doc 82 §4 ruling 3; tcr proposed, see its proposed_prefix); Clavis's entry is settled before its first row is written.",
       "to_settle_by": "the ERN library owner and the data architect"
+    }
+  ],
+  "attribute_sets": [
+    {
+      "name": "workload-profile",
+      "version": "0.2.0",
+      "status": "active",
+      "introduced_by": "ADR-0102 (accepted by the CEO/CTO, 25 Dec 2026) and its amendment D6 to D10; Doc 83 annex A",
+      "label_domain": "essingan.com/",
+      "carried_by": [
+        "veloce/component",
+        "iam/agent",
+        "iam/service-account",
+        "stif/governance-binding"
+      ],
+      "attributes": [
+        {
+          "name": "kind",
+          "type": "enum",
+          "values": [
+            "API",
+            "SYSTEM_SERVICE",
+            "ETL",
+            "STREAM",
+            "ML_TRAINING",
+            "ML_FINE_TUNING",
+            "ML_EVALUATION",
+            "MODEL_SERVING",
+            "LLM_SERVING",
+            "RAG",
+            "AI_AGENT"
+          ],
+          "required": true,
+          "label": "essingan.com/workload-kind",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "autonomy",
+          "type": "enum",
+          "values": [
+            "NONE",
+            "HUMAN_IN_THE_LOOP",
+            "TOOL_USING",
+            "AUTONOMOUS"
+          ],
+          "default": "NONE",
+          "label": "essingan.com/workload-autonomy",
+          "set_by": "owner",
+          "observable": true,
+          "note": "required for AI_AGENT (not NONE); only AI_AGENT declares another value than NONE"
+        },
+        {
+          "name": "data_class",
+          "type": "enum",
+          "values": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "RESTRICTED"
+          ],
+          "required": true,
+          "label": "essingan.com/data-class",
+          "set_by": "owner",
+          "observable": true,
+          "note": "the Doc 41 §4 tiers"
+        },
+        {
+          "name": "determinism",
+          "type": "enum",
+          "values": [
+            "DETERMINISTIC",
+            "STOCHASTIC"
+          ],
+          "default": "DETERMINISTIC",
+          "label": "essingan.com/workload-determinism",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "accelerator",
+          "type": "enum",
+          "values": [
+            "NONE",
+            "GPU",
+            "TPU",
+            "MIXED"
+          ],
+          "default": "NONE",
+          "label": "essingan.com/workload-accelerator",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "exposure",
+          "type": "enum",
+          "values": [
+            "PRIVATE",
+            "PARTNER",
+            "PUBLIC"
+          ],
+          "default": "PRIVATE",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "criticality",
+          "type": "enum",
+          "values": [
+            "L1",
+            "L2",
+            "L3",
+            "L4"
+          ],
+          "default": "L4",
+          "set_by": "person",
+          "note": "L1 is the most critical"
+        },
+        {
+          "name": "personal_data",
+          "type": "boolean",
+          "default": "false",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "ai_act_class",
+          "type": "enum",
+          "values": [
+            "UNASSESSED",
+            "NONE",
+            "MINIMAL",
+            "LIMITED",
+            "HIGH_RISK",
+            "PROHIBITED"
+          ],
+          "set_by": "person",
+          "note": "UNASSESSED by default for an AI kind (ADR-0092 D5), NONE otherwise; only an AI kind carries another value than NONE"
+        },
+        {
+          "name": "regimes",
+          "type": "list-of-enum",
+          "values": [
+            "NIS2_ESSENTIAL",
+            "NIS2_IMPORTANT",
+            "DORA_FINANCIAL_ENTITY",
+            "DEFENCE_SUPPLY_CHAIN"
+          ],
+          "set_by": "person"
+        },
+        {
+          "name": "environment",
+          "type": "enum",
+          "values": [
+            "dev",
+            "stg",
+            "secu",
+            "prod"
+          ],
+          "set_by": "landing-zone",
+          "note": "the ADR-0020 tiers"
+        },
+        {
+          "name": "acting_for",
+          "type": "enum",
+          "values": [
+            "SELF",
+            "USER",
+            "WORKLOAD"
+          ],
+          "default": "SELF",
+          "label": "essingan.com/workload-acting-for",
+          "set_by": "owner",
+          "observable": true
+        },
+        {
+          "name": "delegation",
+          "type": "object",
+          "set_by": "owner",
+          "note": "required when acting_for is not SELF"
+        },
+        {
+          "name": "delegation.principal_ern",
+          "type": "ern",
+          "pattern": "^ern:essingan(-[a-z0-9]+)?:iam::[0-9]{12}:(service-account/sa|agent/ag|application-client/apc)-[0-9a-hjkmnp-tv-z]{16}$",
+          "set_by": "owner",
+          "observable": true,
+          "note": "the workload's own IAM principal; at admission, its service account"
+        },
+        {
+          "name": "delegation.mandate",
+          "type": "code",
+          "pattern": "^aic-[0-9a-hjkmnp-tv-z]{16}(@v[1-9][0-9]*)?$",
+          "label": "essingan.com/custos-capability",
+          "set_by": "owner",
+          "note": "a Custos capability and mandate version (ADR-0092 D5); the label carries the capability only"
+        },
+        {
+          "name": "delegation.max_depth",
+          "type": "integer",
+          "pattern": "^[1-4]$",
+          "default": "1",
+          "set_by": "owner",
+          "observable": true,
+          "note": "the longest delegation chain accepted, itself included; IAM bounds the token exchange with it"
+        },
+        {
+          "name": "jurisdiction",
+          "type": "code",
+          "pattern": "^(EU|[A-Z]{2})$",
+          "default": "EU",
+          "label": "essingan.com/workload-jurisdiction",
+          "set_by": "owner",
+          "note": "EU (the EU and EEA states) or an ISO 3166-1 alpha-2 code; not the landing zone's location"
+        },
+        {
+          "name": "residency",
+          "type": "enum",
+          "values": [
+            "IN_JURISDICTION",
+            "ANY"
+          ],
+          "default": "IN_JURISDICTION",
+          "label": "essingan.com/data-residency",
+          "set_by": "owner",
+          "observable": true
+        }
+      ],
+      "retired": [
+        {
+          "name": "role",
+          "version": "0.2.0",
+          "fate": "merged",
+          "into": "acting_for",
+          "why": "an orchestrator is a workload others act through; a chain is as autonomous as its most autonomous actor"
+        },
+        {
+          "name": "state",
+          "version": "0.2.0",
+          "fate": "observed",
+          "why": "Sentis reads a workload's stores; each store carries its own data class"
+        },
+        {
+          "name": "latency",
+          "version": "0.2.0",
+          "fate": "dropped",
+          "why": "latency budgets are the performance plan's (ADR-0099), per journey"
+        },
+        {
+          "name": "execution",
+          "version": "0.2.0",
+          "fate": "dropped",
+          "why": "the object kind says it; no rule read it"
+        },
+        {
+          "name": "ml_stage",
+          "version": "0.2.0",
+          "fate": "merged",
+          "into": "kind",
+          "why": "each ML kind is one stage"
+        }
+      ]
     }
   ]
 }

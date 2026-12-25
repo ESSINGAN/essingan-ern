@@ -72,6 +72,22 @@ func TestRulesFire(t *testing.T) {
 			find(r, "iam/role").Example = strings.Replace(find(r, "iam/role").Example, ":iam:", ":sts:", 1)
 		}},
 		{"TAB-11", func(r *Registry) { find(r, "iam/role").KnownIssue = "something is off" }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].CarriedBy = []string{"veloce/nothing"} }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Version = "0.2" }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Attributes[0].Values = nil }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Attributes[1].Default = "SOMETIMES" }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Attributes[0].Label = "essingan.io/workload-kind" }},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Attributes[1].Label = r.AttributeSets[0].Attributes[0].Label }},
+		{"TAB-13", func(r *Registry) {
+			r.AttributeSets[0].Attributes = append(r.AttributeSets[0].Attributes, Attribute{Name: "role", Type: "boolean", SetBy: "owner"})
+		}},
+		{"TAB-13", func(r *Registry) { r.AttributeSets[0].Retired[0].Into = "nothing" }},
+		{"TAB-13", func(r *Registry) {
+			r.AttributeSets[0].Attributes = append(r.AttributeSets[0].Attributes, Attribute{Name: "missing.depth", Type: "integer", SetBy: "owner"})
+		}},
+		{"TAB-13", func(r *Registry) {
+			r.AttributeSets[0].Attributes = append(r.AttributeSets[0].Attributes, Attribute{Name: "region", Type: "code", SetBy: "owner"})
+		}},
 	}
 	for _, c := range cases {
 		r := load(t)

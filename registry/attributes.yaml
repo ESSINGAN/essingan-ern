@@ -1,0 +1,79 @@
+# Attribute sets: closed vocabularies that several types carry and that the CLI, the console and every admission point
+# must read the same way. An attribute set is not a resource type: it has no ERN and no prefix. It is a list of
+# attributes, each with its closed values (UPPER_SNAKE_CASE in the contracts) and, when an admission point reads it on
+# the object, its Kubernetes label (lower-kebab-case values under the one label domain, ADR-0025).
+#
+# What each attribute drives (rules, inference steps, admission checks, budgets) is the private extension's
+# (essingan-api-specs ontology/extension.yaml); this file only names. Checked by TAB-13.
+#
+# Fields of an attribute set:
+#   name, version, status, introduced_by   as for the other entries; the version is the vocabulary's own (SemVer)
+#   label_domain                           the domain of its labels (essingan.com/)
+#   carried_by                             the registered types that declare it (<namespace>/<type>)
+#   attributes                             the attributes, in their display order
+#   retired                                attributes of earlier versions, refused with their reason, never reused
+#
+# Fields of an attribute:
+#   name           snake_case; a dotted name is a field of an object attribute (delegation.mandate)
+#   type           enum | boolean | integer | code | ern | list-of-enum | object
+#   values         the closed values of an enum (UPPER_SNAKE, or the lowercase ADR-0020 tiers for environment)
+#   pattern        the closed form of a code or of an ERN-like identifier
+#   required       true when every declaration carries it
+#   default        the value when it is not declared
+#   label          the Kubernetes label key, when an admission point reads it on the object
+#   set_by         owner (declared on the object, the binding or the request) | person (set by a person, never
+#                  computed nor observed) | landing-zone (the landing zone's, never the workload's)
+#   observable     true when an observation can show it (Doc 83 annex A §7.2)
+#   note           one line
+
+attribute_sets:
+  - name: workload-profile
+    version: 0.2.0
+    status: active
+    introduced_by: 'ADR-0102 (accepted by the CEO/CTO, 25 Dec 2026) and its amendment D6 to D10; Doc 83 annex A'
+    label_domain: essingan.com/
+    carried_by: [veloce/component, iam/agent, iam/service-account, stif/governance-binding]
+    attributes:
+      - {name: kind, type: enum, required: true, label: essingan.com/workload-kind, set_by: owner, observable: true,
+         values: [API, SYSTEM_SERVICE, ETL, STREAM, ML_TRAINING, ML_FINE_TUNING, ML_EVALUATION, MODEL_SERVING, LLM_SERVING, RAG, AI_AGENT]}
+      - {name: autonomy, type: enum, default: NONE, label: essingan.com/workload-autonomy, set_by: owner, observable: true,
+         values: [NONE, HUMAN_IN_THE_LOOP, TOOL_USING, AUTONOMOUS],
+         note: 'required for AI_AGENT (not NONE); only AI_AGENT declares another value than NONE'}
+      - {name: data_class, type: enum, required: true, label: essingan.com/data-class, set_by: owner, observable: true,
+         values: [PUBLIC, INTERNAL, CONFIDENTIAL, RESTRICTED], note: 'the Doc 41 §4 tiers'}
+      - {name: determinism, type: enum, default: DETERMINISTIC, label: essingan.com/workload-determinism, set_by: owner,
+         observable: true, values: [DETERMINISTIC, STOCHASTIC]}
+      - {name: accelerator, type: enum, default: NONE, label: essingan.com/workload-accelerator, set_by: owner,
+         observable: true, values: [NONE, GPU, TPU, MIXED]}
+      - {name: exposure, type: enum, default: PRIVATE, set_by: owner, observable: true, values: [PRIVATE, PARTNER, PUBLIC]}
+      - {name: criticality, type: enum, default: L4, set_by: person, values: [L1, L2, L3, L4], note: 'L1 is the most critical'}
+      - {name: personal_data, type: boolean, default: 'false', set_by: owner, observable: true}
+      - {name: ai_act_class, type: enum, set_by: person,
+         values: [UNASSESSED, NONE, MINIMAL, LIMITED, HIGH_RISK, PROHIBITED],
+         note: 'UNASSESSED by default for an AI kind (ADR-0092 D5), NONE otherwise; only an AI kind carries another value than NONE'}
+      - {name: regimes, type: list-of-enum, set_by: person,
+         values: [NIS2_ESSENTIAL, NIS2_IMPORTANT, DORA_FINANCIAL_ENTITY, DEFENCE_SUPPLY_CHAIN]}
+      - {name: environment, type: enum, set_by: landing-zone, values: [dev, stg, secu, prod], note: 'the ADR-0020 tiers'}
+      - {name: acting_for, type: enum, default: SELF, label: essingan.com/workload-acting-for, set_by: owner,
+         observable: true, values: [SELF, USER, WORKLOAD]}
+      - {name: delegation, type: object, set_by: owner, note: 'required when acting_for is not SELF'}
+      - {name: delegation.principal_ern, type: ern, set_by: owner, observable: true,
+         pattern: '^ern:essingan(-[a-z0-9]+)?:iam::[0-9]{12}:(service-account/sa|agent/ag|application-client/apc)-[0-9a-hjkmnp-tv-z]{16}$',
+         note: "the workload's own IAM principal; at admission, its service account"}
+      - {name: delegation.mandate, type: code, label: essingan.com/custos-capability, set_by: owner,
+         pattern: '^aic-[0-9a-hjkmnp-tv-z]{16}(@v[1-9][0-9]*)?$',
+         note: 'a Custos capability and mandate version (ADR-0092 D5); the label carries the capability only'}
+      - {name: delegation.max_depth, type: integer, default: '1', set_by: owner, observable: true, pattern: '^[1-4]$',
+         note: 'the longest delegation chain accepted, itself included; IAM bounds the token exchange with it'}
+      - {name: jurisdiction, type: code, default: EU, label: essingan.com/workload-jurisdiction, set_by: owner,
+         pattern: '^(EU|[A-Z]{2})$', note: "EU (the EU and EEA states) or an ISO 3166-1 alpha-2 code; not the landing zone's location"}
+      - {name: residency, type: enum, default: IN_JURISDICTION, label: essingan.com/data-residency, set_by: owner,
+         observable: true, values: [IN_JURISDICTION, ANY]}
+    retired:
+      - {name: role, version: 0.2.0, fate: merged, into: acting_for,
+         why: 'an orchestrator is a workload others act through; a chain is as autonomous as its most autonomous actor'}
+      - {name: state, version: 0.2.0, fate: observed,
+         why: "Sentis reads a workload's stores; each store carries its own data class"}
+      - {name: latency, version: 0.2.0, fate: dropped, why: "latency budgets are the performance plan's (ADR-0099), per journey"}
+      - {name: execution, version: 0.2.0, fate: dropped, why: 'the object kind says it; no rule read it'}
+      - {name: ml_stage, version: 0.2.0, fate: merged, into: kind, why: 'each ML kind is one stage'}

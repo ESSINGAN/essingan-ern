@@ -11,6 +11,7 @@ access levels, labels) lives with the API contracts; the corpus keeps its own gr
 | `resource-types.yaml` | Every resource type: its namespace, ERI prefix (current, legacy, proposed), patterns, parent, lifecycle |
 | `lifecycle.yaml` | The seven shared states and the per-type phase profiles mapped onto them |
 | `prefix-exceptions.yaml` | The ERI prefixes still held by more than one type, each to settle; the list only shrinks |
+| `attributes.yaml` | The attribute sets: closed vocabularies several types carry, with their values, defaults, labels and retired names (the workload profile, ADR-0102) |
 | `schema/tabula.cue` | The shape of each file |
 | `tool/` | `tabula check` and `tabula generate`, a Go module of its own so the library keeps no dependency |
 | `dist/` | Generated: `tabula.json` (the whole registry) and `namespaces.cue` (for brick manifests) |
@@ -31,7 +32,7 @@ written in a proposed decision: the library refuses a proposed namespace, and a 
 
    ```
    go run . generate   # writes go/registry_gen.go and dist/
-   go run . check      # TAB-01 to TAB-12
+   go run . check      # TAB-01 to TAB-13
    go test ./...
    ```
 
@@ -41,13 +42,14 @@ written in a proposed decision: the library refuses a proposed namespace, and a 
    cue vet -c registry/schema/tabula.cue registry/resource-types.yaml -d '#ResourceTypes'
    ```
 
-   (`#Tabula`, `#Namespaces`, `#ResourceTypes`, `#Lifecycle`, `#PrefixExceptions`, one file at a time.)
+   (`#Tabula`, `#Namespaces`, `#ResourceTypes`, `#Lifecycle`, `#PrefixExceptions`, `#AttributeSets`, one file at a
+   time.)
 
 ## Checks
 
 | Rule | Checks |
 |---|---|
-| TAB-01 | The five files decode, with no unknown field; the version is MAJOR.MINOR.PATCH |
+| TAB-01 | The six files decode, with no unknown field; the version is MAJOR.MINOR.PATCH |
 | TAB-02 | Namespaces are unique lowercase tokens with a status, a plane and a decision |
 | TAB-03 | A type's namespace is registered, and the type is not more decided than it |
 | TAB-04 | A type is listed once, in kebab-case, with a decision |
@@ -59,9 +61,19 @@ written in a proposed decision: the library refuses a proposed namespace, and a 
 | TAB-10 | An attachment joins registered types |
 | TAB-11 | An example names the type's namespace and ends on `<type>/<prefix>-…`; findings are `TAB-Fnn: …` |
 | TAB-12 | The generated files are up to date |
+| TAB-13 | An attribute set is versioned and carried by registered types; its attributes are unique and typed, an enum has closed values and a valid default, a code or an ERN has a pattern; labels are unique valid keys under the set's domain; a retired name is never reused, and a merged one names where it went |
 
 The library's tests also parse every example that carries no finding, and check that the shared vectors only use
 registered types and prefixes.
+
+## Attribute sets
+
+An attribute set is a closed vocabulary, not a resource type: it has no ERN and no prefix. The registry names its
+attributes, values, defaults and Kubernetes labels (the label value is the enum value in lower-kebab-case); what each
+one drives (rules, inference steps, admission checks) is the private extension's. The first set is the workload
+profile 0.2.0 (ADR-0102, accepted 25 Dec 2026; Doc 83 annex A), carried by Veloce components, IAM agents and service
+accounts and STIF governance bindings. A retired attribute stays listed with its fate (merged, observed, dropped) so
+that a decoder refuses it and nobody reuses the name.
 
 ## Known findings
 
