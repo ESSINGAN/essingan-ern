@@ -3,7 +3,8 @@
 //   cue vet -c registry/schema/tabula.cue registry/<file>.yaml -d '#<File>'
 //
 // CUE checks each file on its own. The rules that cross files (a type's namespace exists, a prefix belongs to one
-// type, a parent is a registered type, an exception still clashes) are checked by registry/tool (TAB-01 to TAB-12).
+// type, a parent is a registered type, an exception still clashes, an attribute set is carried by registered types) are
+// checked by registry/tool (TAB-01 to TAB-13).
 package tabula
 
 import "list"
@@ -92,4 +93,44 @@ import "list"
 	types:       [...#TypeRef] & [_, _, ...]
 	why:         #Text
 	to_settle_by: #Text
+}]
+
+#AttributeName: =~"^[a-z][a-z0-9]*(_[a-z0-9]+)*(\\.[a-z][a-z0-9]*(_[a-z0-9]+)*)?$"
+#AttributeType: "enum" | "boolean" | "integer" | "code" | "ern" | "list-of-enum" | "object"
+#LabelKey:      =~"^[a-z0-9]([-a-z0-9.]*[a-z0-9])?/[a-z0-9]([-a-z0-9_.]*[a-z0-9])?$"
+
+#Attribute: {
+	name:        #AttributeName
+	type:        #AttributeType
+	values?:     [...(=~"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$" | =~"^[a-z][a-z0-9]*$")] & [_, ...]
+	pattern?:    #Text
+	required?:   bool
+	default?:    #Text
+	label?:      #LabelKey
+	set_by:      "owner" | "person" | "landing-zone"
+	observable?: bool
+	note?:       #Text
+
+	// Only an enum lists closed values, and every enum does; a code and an ERN have a pattern.
+	if type == "enum" || type == "list-of-enum" {values: _}
+	if type != "enum" && type != "list-of-enum" {values?: _|_}
+	if type == "code" || type == "ern" {pattern: #Text}
+}
+
+#AttributeSets: attribute_sets: [...{
+	name:          #Type
+	version:       =~"^[0-9]+\\.[0-9]+\\.[0-9]+$"
+	status:        #Status
+	introduced_by: #Text
+	label_domain:  =~"^[a-z0-9]([-a-z0-9.]*[a-z0-9])?/$"
+	carried_by:    [...#TypeRef] & [_, ...]
+	attributes:    [...#Attribute] & [_, ...]
+	retired?: [...{
+		name:    #AttributeName
+		version: =~"^[0-9]+\\.[0-9]+\\.[0-9]+$"
+		fate:    "merged" | "observed" | "dropped"
+		into?:   #AttributeName
+		why:     #Text
+		if fate == "merged" {into: #AttributeName}
+	}]
 }]

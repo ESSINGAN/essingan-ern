@@ -1,6 +1,6 @@
 // Package main is tabula, the checker and generator of Tabula's public registry (registry/*.yaml).
 //
-//	tabula check    [-dir registry]   the cross-file rules TAB-01 to TAB-11, and TAB-12 (generated files up to date)
+//	tabula check    [-dir registry]   the cross-file rules TAB-01 to TAB-11 and TAB-13, and TAB-12 (generated files up to date)
 //	tabula generate [-dir registry]   writes go/registry_gen.go, registry/dist/tabula.json, registry/dist/namespaces.cue
 //
 // The shape of each file is CUE's job (registry/schema/tabula.cue); the rules that cross files are checked here.
@@ -20,7 +20,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Registry is the whole public registry, read from its five files.
+// Registry is the whole public registry, read from its six files.
 type Registry struct {
 	Tabula struct {
 		Version string `yaml:"version" json:"version"`
@@ -46,6 +46,42 @@ type Registry struct {
 	ResourceTypes []ResourceType `yaml:"-" json:"resource_types"`
 	Lifecycle     Lifecycle      `yaml:"-" json:"lifecycle"`
 	Exceptions    []Exception    `yaml:"-" json:"prefix_exceptions"`
+	AttributeSets []AttributeSet `yaml:"-" json:"attribute_sets"`
+}
+
+// AttributeSet is a closed vocabulary several types carry (registry/attributes.yaml), such as the workload profile.
+type AttributeSet struct {
+	Name         string      `yaml:"name" json:"name"`
+	Version      string      `yaml:"version" json:"version"`
+	Status       string      `yaml:"status" json:"status"`
+	IntroducedBy string      `yaml:"introduced_by" json:"introduced_by"`
+	LabelDomain  string      `yaml:"label_domain" json:"label_domain"`
+	CarriedBy    []string    `yaml:"carried_by" json:"carried_by"`
+	Attributes   []Attribute `yaml:"attributes" json:"attributes"`
+	Retired      []Retired   `yaml:"retired" json:"retired,omitempty"`
+}
+
+// Attribute is one attribute of a set.
+type Attribute struct {
+	Name       string   `yaml:"name" json:"name"`
+	Type       string   `yaml:"type" json:"type"`
+	Values     []string `yaml:"values" json:"values,omitempty"`
+	Pattern    string   `yaml:"pattern" json:"pattern,omitempty"`
+	Required   bool     `yaml:"required" json:"required,omitempty"`
+	Default    string   `yaml:"default" json:"default,omitempty"`
+	Label      string   `yaml:"label" json:"label,omitempty"`
+	SetBy      string   `yaml:"set_by" json:"set_by"`
+	Observable bool     `yaml:"observable" json:"observable,omitempty"`
+	Note       string   `yaml:"note" json:"note,omitempty"`
+}
+
+// Retired is an attribute of an earlier version: refused with its reason, never reused with another meaning.
+type Retired struct {
+	Name    string `yaml:"name" json:"name"`
+	Version string `yaml:"version" json:"version"`
+	Fate    string `yaml:"fate" json:"fate"`
+	Into    string `yaml:"into" json:"into,omitempty"`
+	Why     string `yaml:"why" json:"why"`
 }
 
 // Shape is a resource shape that several namespaces instantiate with one ERI prefix.
@@ -126,7 +162,7 @@ var sharedStates = []string{"PENDING", "CREATING", "ACTIVE", "UPDATING", "DELETI
 // strength orders the statuses: an entry is never more decided than the namespace it belongs to.
 var strength = map[string]int{"proposed": 1, "provisional": 2, "active": 3, "deprecated": 0}
 
-// Load reads the five files of dir. Unknown fields are refused, so a typo never passes silently.
+// Load reads the six files of dir. Unknown fields are refused, so a typo never passes silently.
 func Load(dir string) (*Registry, error) {
 	r := &Registry{}
 	files := []struct {
@@ -144,6 +180,9 @@ func Load(dir string) (*Registry, error) {
 		{"prefix-exceptions.yaml", &struct {
 			Exceptions *[]Exception `yaml:"exceptions"`
 		}{&r.Exceptions}},
+		{"attributes.yaml", &struct {
+			AttributeSets *[]AttributeSet `yaml:"attribute_sets"`
+		}{&r.AttributeSets}},
 	}
 	for _, f := range files {
 		b, err := os.ReadFile(filepath.Join(dir, f.name))
@@ -166,6 +205,10 @@ var (
 	prefixRe    = regexp.MustCompile(`^[a-z]{1,4}$`)
 	phaseRe     = regexp.MustCompile(`^[A-Z][A-Z_]*$`)
 	knownRe     = regexp.MustCompile(`^TAB-F[0-9]{2}: .+`)
+	attrNameRe  = regexp.MustCompile(`^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)?$`)
+	enumValueRe = regexp.MustCompile(`^([A-Z][A-Z0-9_]*|[a-z][a-z0-9]*)$`)
+	labelNameRe = regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`)
+	domainRe    = regexp.MustCompile(`^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)+/$`)
 )
 
 // Problems collects the findings of a check, each prefixed with its rule.
@@ -330,6 +373,7 @@ func (r *Registry) Check() Problems {
 	}
 
 	checkPrefixes(&p, r, shapes)
+	checkAttributeSets(&p, r, types)
 
 	// TAB-09: the shared states are ADR-0057 D3's, and each phase maps onto one of them.
 	if !slices.Equal(r.Lifecycle.States, sharedStates) {
@@ -497,4 +541,135 @@ func (r *Registry) Accepted() []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+var attrTypes = map[string]bool{"enum": true, "boolean": true, "integer": true, "code": true, "ern": true,
+	"list-of-enum": true, "object": true}
+var setBy = map[string]bool{"owner": true, "person": true, "landing-zone": true}
+var fates = map[string]bool{"merged": true, "observed": true, "dropped": true}
+
+// LabelValue is how a contract value is written in a label: lower-kebab-case.
+func LabelValue(v string) string { return strings.ReplaceAll(strings.ToLower(v), "_", "-") }
+
+// checkAttributeSets is TAB-13: an attribute set is named and versioned, carried by registered types; its attributes
+// are unique, typed, with closed values that fit a label; its labels are unique, under its domain, valid Kubernetes
+// label keys; a retired attribute is never an attribute again, and a merged one names where it went.
+func checkAttributeSets(p *Problems, r *Registry, types map[string]ResourceType) {
+	seenSet := map[string]bool{}
+	for _, set := range r.AttributeSets {
+		name := set.Name
+		if !typeRe.MatchString(name) {
+			p.add("TAB-13", "attribute set %q is not kebab-case", name)
+		}
+		if seenSet[name] {
+			p.add("TAB-13", "attribute set %q is listed twice", name)
+		}
+		seenSet[name] = true
+		if !semverRe.MatchString(set.Version) {
+			p.add("TAB-13", "%s: version %q is not MAJOR.MINOR.PATCH", name, set.Version)
+		}
+		if _, ok := strength[set.Status]; !ok {
+			p.add("TAB-13", "%s: status %q is unknown", name, set.Status)
+		}
+		if strings.TrimSpace(set.IntroducedBy) == "" {
+			p.add("TAB-13", "%s cites no decision", name)
+		}
+		if !domainRe.MatchString(set.LabelDomain) {
+			p.add("TAB-13", "%s: label domain %q is not a DNS name ending in /", name, set.LabelDomain)
+		}
+		if len(set.CarriedBy) == 0 {
+			p.add("TAB-13", "%s is carried by no type", name)
+		}
+		for _, ref := range set.CarriedBy {
+			if _, ok := types[ref]; !ok {
+				p.add("TAB-13", "%s: carried by %q, which is not a registered type", name, ref)
+			}
+		}
+		attrs := map[string]Attribute{}
+		labels := map[string]string{}
+		for _, a := range set.Attributes {
+			ref := name + "." + a.Name
+			if !attrNameRe.MatchString(a.Name) {
+				p.add("TAB-13", "%s: name is not snake_case", ref)
+			}
+			if _, dup := attrs[a.Name]; dup {
+				p.add("TAB-13", "%s is listed twice", ref)
+			}
+			attrs[a.Name] = a
+			if !attrTypes[a.Type] {
+				p.add("TAB-13", "%s: type %q is unknown", ref, a.Type)
+			}
+			if !setBy[a.SetBy] {
+				p.add("TAB-13", "%s: set_by %q is not owner, person or landing-zone", ref, a.SetBy)
+			}
+			enum := a.Type == "enum" || a.Type == "list-of-enum"
+			if enum && len(a.Values) == 0 {
+				p.add("TAB-13", "%s: an enum has closed values", ref)
+			}
+			if !enum && len(a.Values) > 0 {
+				p.add("TAB-13", "%s: only an enum lists values", ref)
+			}
+			if (a.Type == "code" || a.Type == "ern") && a.Pattern == "" {
+				p.add("TAB-13", "%s: a %s has a pattern", ref, a.Type)
+			}
+			if a.Pattern != "" {
+				if _, err := regexp.Compile(a.Pattern); err != nil {
+					p.add("TAB-13", "%s: pattern does not compile: %v", ref, err)
+				}
+			}
+			seenValue := map[string]bool{}
+			for _, v := range a.Values {
+				if !enumValueRe.MatchString(v) {
+					p.add("TAB-13", "%s: value %q is neither UPPER_SNAKE nor a lowercase token", ref, v)
+				}
+				if seenValue[v] {
+					p.add("TAB-13", "%s: value %q is listed twice", ref, v)
+				}
+				seenValue[v] = true
+				if a.Label != "" && len(LabelValue(v)) > 63 {
+					p.add("TAB-13", "%s: value %q is longer than a label value", ref, v)
+				}
+			}
+			if a.Default != "" && enum && !seenValue[a.Default] {
+				p.add("TAB-13", "%s: default %q is not one of its values", ref, a.Default)
+			}
+			if a.Label != "" {
+				key, ok := strings.CutPrefix(a.Label, set.LabelDomain)
+				switch {
+				case !ok:
+					p.add("TAB-13", "%s: label %q is not under %s", ref, a.Label, set.LabelDomain)
+				case len(key) > 63 || !labelNameRe.MatchString(key):
+					p.add("TAB-13", "%s: label %q is not a valid label name", ref, a.Label)
+				}
+				if other, dup := labels[a.Label]; dup {
+					p.add("TAB-13", "%s: label %q is already %s's", ref, a.Label, other)
+				}
+				labels[a.Label] = a.Name
+			}
+		}
+		for _, a := range set.Attributes {
+			if parent, _, dotted := strings.Cut(a.Name, "."); dotted {
+				if pa, ok := attrs[parent]; !ok || pa.Type != "object" {
+					p.add("TAB-13", "%s.%s: its parent %q is not an object attribute", name, a.Name, parent)
+				}
+			}
+		}
+		for _, rt := range set.Retired {
+			ref := name + "." + rt.Name
+			if _, back := attrs[rt.Name]; back {
+				p.add("TAB-13", "%s is retired and listed as an attribute: a retired name is never reused", ref)
+			}
+			if !fates[rt.Fate] {
+				p.add("TAB-13", "%s: fate %q is not merged, observed or dropped", ref, rt.Fate)
+			}
+			if rt.Fate == "merged" {
+				if _, ok := attrs[rt.Into]; !ok {
+					p.add("TAB-13", "%s: merged into %q, which is not an attribute", ref, rt.Into)
+				}
+			}
+			if strings.TrimSpace(rt.Why) == "" || !semverRe.MatchString(rt.Version) {
+				p.add("TAB-13", "%s: a retirement gives its version and its reason", ref)
+			}
+		}
+	}
 }

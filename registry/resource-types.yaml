@@ -51,6 +51,9 @@ resource_types:
      example: 'ern:essingan:iam::482019375521:service-account/sa-01je8n2q4s6v9x3f'}
   - {namespace: iam, type: agent, id_form: eri, eri_prefix: ag, patterns: [E2], lifecycle: shared,
      status: active, introduced_by: Doc 73-03, example: 'ern:essingan:iam::482019375521:agent/ag-01jea3c5e7g9j2k4'}
+  - {namespace: iam, type: application-client, id_form: eri, eri_prefix: apc, patterns: [E2], lifecycle: shared,
+     status: proposed, introduced_by: "ADR-0091 D4 (proposed); essingan-iam #262 (slice 1, behind IAM_APPLICATION_CLIENTS)",
+     example: 'ern:essingan:iam::482019375521:application-client/apc-01jg2m4p6r8t0v3f'}
   - {namespace: iam, type: role, id_form: eri, eri_prefix: r, patterns: [E2, E4], lifecycle: shared,
      status: active, introduced_by: ADR-0053, example: 'ern:essingan:iam::482019375521:role/r-01jeb4d6f8h2k5m7'}
   - {namespace: iam, type: policy, id_form: eri, eri_prefix: pol, patterns: [E2, E4, E9], lifecycle: shared,
@@ -151,6 +154,22 @@ resource_types:
   - {namespace: stif, type: credential, id_form: eri, eri_prefix: cred, proposed_prefix: tcr, patterns: [E7],
      lifecycle: shared, status: active, introduced_by: Hub contract (a target credential); Doc 82 §4 ruling 3,
      example: 'ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/credential/cred-01jeh2m4p6r8t3v5'}
+  # STIF governance (ADR-0089, proposed; Doc 83 §4.1). Rule packs take rpk: rp is Clavis's rotation policy (TAB-07).
+  - {namespace: stif, type: blueprint, id_form: eri, eri_prefix: bp, patterns: [E2], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0089 (proposed); Doc 83 §4.1 (an account's blueprint; ESSINGAN's are catalogue names)",
+     example: 'ern:essingan:stif::482019375521:blueprint/bp-01jg2m4p6r8t0v3c'}
+  - {namespace: stif, type: rule-pack, id_form: eri, eri_prefix: rpk, patterns: [E2], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0089 (proposed); Doc 83 §4.1 (an account's rule pack; ESSINGAN's are catalogue names)",
+     example: 'ern:essingan:stif::482019375521:rule-pack/rpk-01jg2m4p6r8t0v3b'}
+  - {namespace: stif, type: governance-binding, id_form: eri, eri_prefix: gb, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0089 (proposed); Doc 83 §4.1 (one per project; carries the binding-level workload profile, ADR-0102)",
+     example: 'ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/governance-binding/gb-01jg2m4p6r8t0v2x'}
+  - {namespace: stif, type: derogation, id_form: eri, eri_prefix: drg, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0089 (proposed); Doc 83 §4.1",
+     example: 'ern:essingan:stif::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/derogation/drg-01jg2m4p6r8t0v3d'}
+  - {namespace: stif, type: decision, id_form: eri, eri_prefix: dec, patterns: [E6], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0089 (proposed); Doc 83 §4.1 (a stored verdict: an admission refusal, an evaluation)",
+     example: 'ern:essingan:stif:scaleway-fr-par:482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/decision/dec-01jg2m4p6r8t0v3a'}
   - {namespace: stif, type: cluster, id_form: pending, patterns: [E6], lifecycle: shared, status: active,
      introduced_by: ADR-0051 D2 (Doc 73-01 §5), example: '',
      known_issue: 'TAB-F03: no ERI prefix assigned to a STIF cluster; the Spoke Platform API still names clusters with the legacy eri: form'}

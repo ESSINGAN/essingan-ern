@@ -32,10 +32,10 @@ jobs:
         run: |
           set -eu
           cue="go run cuelang.org/go/cmd/cue@v0.17.1"
-          for pair in tabula:Tabula namespaces:Namespaces resource-types:ResourceTypes lifecycle:Lifecycle prefix-exceptions:PrefixExceptions; do
+          for pair in tabula:Tabula namespaces:Namespaces resource-types:ResourceTypes lifecycle:Lifecycle prefix-exceptions:PrefixExceptions attributes:AttributeSets; do
             $cue vet -c registry/schema/tabula.cue "registry/${pair%%:*}.yaml" -d "#${pair##*:}"
           done
-      - name: Cross-file rules and generated files (TAB-01 to TAB-12)
+      - name: Cross-file rules and generated files (TAB-01 to TAB-13)
         working-directory: registry/tool
         run: go run . check
       - name: Tool tests
