@@ -117,28 +117,23 @@ resource_types:
   # ── spoke ──────────────────────────────────────────────────────────────────────────────────────────────────
   - {namespace: spoke, type: spoke, id_form: eri, eri_prefix: spk, patterns: [E11], lifecycle: spoke,
      status: active, introduced_by: ADR-0051 D14; ADR-0075 D2,
-     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5',
-     known_issue: 'TAB-F01: the library on develop reads a Spoke as E2 without location; E11 is essingan-ern #7 (open)'}
+     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5'}
   - {namespace: spoke, type: managed-platform-tenancy, id_form: eri, eri_prefix: mpt, patterns: [E2],
      lifecycle: shared, status: active, introduced_by: Doc 77,
      example: 'ern:essingan:spoke::482019375521:managed-platform-tenancy/mpt-01jex6a8c2e4g7h9'}
   - {namespace: spoke, type: capacity-attachment, id_form: eri, eri_prefix: cat, patterns: [E8], parent: spoke/spoke,
      lifecycle: attachment, status: active, introduced_by: Doc 77 §3.3; ADR-0075,
      attaches: {from: [scu/capacity], to: [spoke/spoke]},
-     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/capacity-attachment/cat-01jg0a1b2c3d4e5g',
-     known_issue: 'TAB-F01: sub-resources of an E11 Spoke parse once essingan-ern #7 lands'}
+     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/capacity-attachment/cat-01jg0a1b2c3d4e5g'}
   - {namespace: spoke, type: approval, id_form: eri, eri_prefix: apr, shape: approval, patterns: [E8],
      parent: spoke/spoke, lifecycle: shared, status: active, introduced_by: Doc 77; D154 Q8,
-     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/approval/apr-01jg0a1b2c3d4e5h',
-     known_issue: 'TAB-F01: sub-resources of an E11 Spoke parse once essingan-ern #7 lands'}
+     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/approval/apr-01jg0a1b2c3d4e5h'}
   - {namespace: spoke, type: support-access-grant, id_form: eri, eri_prefix: sag, patterns: [E8],
      parent: spoke/spoke, lifecycle: shared, status: active, introduced_by: Doc 77 §8; ADR-0071 D8,
-     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/support-access-grant/sag-01jg0a1b2c3d4e5j',
-     known_issue: 'TAB-F01: sub-resources of an E11 Spoke parse once essingan-ern #7 lands'}
+     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/support-access-grant/sag-01jg0a1b2c3d4e5j'}
   - {namespace: spoke, type: event, id_form: eri, eri_prefix: sev, patterns: [E8], parent: spoke/spoke,
      lifecycle: shared, status: active, introduced_by: Doc 77 §7,
-     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/event/sev-01jg0a1b2c3d4e5k',
-     known_issue: 'TAB-F01: sub-resources of an E11 Spoke parse once essingan-ern #7 lands'}
+     example: 'ern:essingan:spoke:scaleway-fr-par:482019375521:spoke/spk-01jes2w4y6a8c3d5/event/sev-01jg0a1b2c3d4e5k'}
 
   # ── stif ───────────────────────────────────────────────────────────────────────────────────────────────────
   - {namespace: stif, type: landing-zone, id_form: eri, eri_prefix: lz, patterns: [E6], lifecycle: shared,
