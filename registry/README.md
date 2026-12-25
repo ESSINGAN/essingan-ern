@@ -1,6 +1,6 @@
 # Tabula: the public registry
 
-Tabula is ESSINGAN's ontology standard and its registry (ADR-0088, proposed). This folder holds its **public core**:
+Tabula is ESSINGAN's ontology standard and its registry (ADR-0088, accepted 25 Dec 2026). This folder holds its **public core**:
 what every service, the CLI and the console need to name a resource. The private extension (relations, events,
 access levels, labels) lives with the API contracts; the corpus keeps its own graph.
 

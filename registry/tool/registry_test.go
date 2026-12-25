@@ -128,13 +128,16 @@ func TestStaleSeesAChange(t *testing.T) {
 }
 
 func TestAcceptedLeavesProposedOut(t *testing.T) {
-	acc := strings.Join(load(t).Accepted(), " ")
-	for _, n := range []string{"limen", "custos", "statio", "sce"} {
-		if strings.Contains(" "+acc+" ", " "+n+" ") {
-			t.Errorf("proposed namespace %s is accepted", n)
-		}
+	r := load(t)
+	r.Namespaces = append(r.Namespaces, Namespace{Name: "nextbrick", Owner: "nextbrick", Planes: []string{"hub"},
+		Status: "proposed", Owns: "x", IntroducedBy: "x"})
+	acc := " " + strings.Join(r.Accepted(), " ") + " "
+	if strings.Contains(acc, " nextbrick ") {
+		t.Error("a proposed namespace is accepted")
 	}
-	if !strings.Contains(acc, "partnerprogram") {
-		t.Error("provisional namespace partnerprogram is not accepted")
+	for _, n := range []string{"partnerprogram", "limen", "custos", "statio", "sce"} {
+		if !strings.Contains(acc, " "+n+" ") {
+			t.Errorf("namespace %s is not accepted", n)
+		}
 	}
 }

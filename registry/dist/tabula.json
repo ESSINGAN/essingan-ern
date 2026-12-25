@@ -1,7 +1,7 @@
 {
   "tabula": {
     "version": "0.1.0",
-    "status": "proposed"
+    "status": "active"
   },
   "partitions": {
     "rule": "^essingan(-[a-z0-9]+)?$",
@@ -296,9 +296,9 @@
       "planes": [
         "spoke"
       ],
-      "status": "proposed",
+      "status": "active",
       "owns": "access policies, grants, access requests, access events of customer applications",
-      "introduced_by": "ADR-0051 D15 (proposed); ADR-0091 (proposed)"
+      "introduced_by": "ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0091 (proposed)"
     },
     {
       "name": "custos",
@@ -307,9 +307,9 @@
         "hub",
         "spoke"
       ],
-      "status": "proposed",
+      "status": "active",
       "owns": "AI capabilities, mandates, tool-server registrations, measurement reports",
-      "introduced_by": "ADR-0051 D15 (proposed); ADR-0092 (proposed)"
+      "introduced_by": "ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0092 (proposed)"
     },
     {
       "name": "statio",
@@ -317,9 +317,9 @@
       "planes": [
         "hub"
       ],
-      "status": "proposed",
+      "status": "active",
       "owns": "engagement requests, SLA clocks, accepted-work records",
-      "introduced_by": "ADR-0051 D15 (proposed, `support` renamed `statio` by the CEO on 25 Dec); ADR-0093 (proposed)"
+      "introduced_by": "ADR-0051 D15 (accepted by the CEO, 25 Dec, `support` renamed `statio`); ADR-0093 (proposed)"
     },
     {
       "name": "sce",
@@ -328,9 +328,9 @@
         "hub",
         "spoke"
       ],
-      "status": "proposed",
+      "status": "active",
       "owns": "conformity processes, conformity steps, conformity artifacts, decisions of the SCE register",
-      "introduced_by": "ADR-0051 D15 (proposed); ADR-0094 (proposed)"
+      "introduced_by": "ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0094 (proposed)"
     }
   ],
   "resource_types": [

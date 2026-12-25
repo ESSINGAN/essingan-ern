@@ -6,7 +6,7 @@ package ern
 const RegistryVersion = "0.1.0"
 
 // services is the closed list of service namespaces the library accepts: the active and provisional
-// entries of registry/namespaces.yaml (ADR-0051 D4, D8, D13; ADR-0086, proposed, for partner and
+// entries of registry/namespaces.yaml (ADR-0051 D4, D8, D13, D15; ADR-0086, proposed, for partner and
 // partnerprogram). A proposed namespace is refused until its decision is taken.
 var services = map[string]bool{
 	"account":        true,
@@ -16,15 +16,19 @@ var services = map[string]bool{
 	"catalogue":      true,
 	"clavis":         true,
 	"cno":            true,
+	"custos":         true,
 	"iam":            true,
+	"limen":          true,
 	"lithos":         true,
 	"officina":       true,
 	"partner":        true,
 	"partnerprogram": true,
+	"sce":            true,
 	"scu":            true,
 	"sentis":         true,
 	"specula":        true,
 	"spoke":          true,
+	"statio":         true,
 	"stif":           true,
 	"sts":            true,
 	"veloce":         true,

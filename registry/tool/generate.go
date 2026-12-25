@@ -46,7 +46,7 @@ func genGo(r *Registry) ([]byte, error) {
 	b.WriteString("// RegistryVersion is the version of the Tabula registry (registry/tabula.yaml) the tables below come from.\n")
 	fmt.Fprintf(&b, "const RegistryVersion = %q\n\n", r.Tabula.Version)
 	b.WriteString("// services is the closed list of service namespaces the library accepts: the active and provisional\n")
-	b.WriteString("// entries of registry/namespaces.yaml (ADR-0051 D4, D8, D13; ADR-0086, proposed, for partner and\n")
+	b.WriteString("// entries of registry/namespaces.yaml (ADR-0051 D4, D8, D13, D15; ADR-0086, proposed, for partner and\n")
 	b.WriteString("// partnerprogram). A proposed namespace is refused until its decision is taken.\n")
 	b.WriteString("var services = map[string]bool{\n")
 	for _, n := range r.Accepted() {
