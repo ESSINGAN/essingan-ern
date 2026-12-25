@@ -48,6 +48,22 @@ profiles:
       - {phase: RESTRICTED, state: ACTIVE, note: an after-opening requirement is overdue; audience reduced}
       - {phase: CLOSED, state: DELETED, note: end of exposure reached or closed; the record stays}
 
+  # A promotion (Doc 89 §5, proposed): a release, or configuration versions, moved into one environment. Its phase is
+  # computed from its gate board (Doc 41 steps), never written.
+  - name: promotion
+    status: proposed
+    introduced_by: Doc 89 §5 (proposed)
+    phases:
+      - {phase: PLANNED, state: PENDING}
+      - {phase: GATES_OPEN, state: PENDING, note: a blocking step or a sign-off is open}
+      - {phase: APPROVED, state: PENDING, note: every blocking step validated or attested}
+      - {phase: DEPLOYING, state: UPDATING}
+      - {phase: DONE, state: ACTIVE}
+      - {phase: REJECTED, state: FAILED, note: a step refused and not arbitrated}
+      - {phase: FAILED, state: FAILED, note: the deployment failed; the previous release keeps running}
+      - {phase: SUPERSEDED, state: DELETED, note: a newer promotion to the same environment; the record stays}
+      - {phase: CANCELLED, state: DELETED, note: cancelled before deploying; the record stays}
+
   # A DevBench, the browser IDE of one person on one application (ADR-0090, proposed).
   - name: devbench
     status: proposed
