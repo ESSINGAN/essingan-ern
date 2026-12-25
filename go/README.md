@@ -18,6 +18,7 @@ import ern "github.com/ESSINGAN/essingan-ern/go"
 | Créer un identifiant | `ern.NewERI("p")` | Crée l'identifiant d'une nouvelle ressource, ex. `p-01m6r2gsg13nqk8n` |
 | Nommer un objet qui existe déjà | `ern.DeriveERI("u", créé_le, id_stable)` | Donne toujours le même ERI au même objet, sans rien stocker |
 | Fabriquer | `ern.NewProject(compte, org, projet)` | Crée le nom d'une ressource, ou renvoie une erreur |
+| Nommer un Spoke | `ern.NewSpoke("scaleway-fr-par", compte, "spk-…")` | E11 : le domicile du Spoke est sa `location`, à vie (ADR-0051 D14, ADR-0075 D2) ; compte vide pour le Spoke de la plateforme managée |
 | Lire | `ern.Parse(texte)` | Découpe un nom en morceaux |
 | Valider | `e.Validate()`, `ern.IsERI(id)`, `ern.IsERIOf("p", id)` | Refuse un nom ou un identifiant mal formé |
 | Vérifier le fournisseur | `e.CheckProvider(registre)` | Refuse un fournisseur cloud absent du registre |
@@ -115,7 +116,7 @@ Il est rangé par thèmes :
 
 | Thème | Contenu |
 |---|---|
-| `valid`, `parts` | Des noms corrects, leur forme (E1 à E10) et leurs morceaux |
+| `valid`, `parts` | Des noms corrects, leur forme (E1 à E11) et leurs morceaux |
 | `invalid` | Des noms à refuser, avec la raison (`why`) |
 | `match`, `bad_patterns` | Des règles de droits, ce qu'elles couvrent, et des règles à refuser |
 | `registry` | Des fournisseurs enregistrés ou non |
