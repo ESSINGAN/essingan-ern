@@ -1,6 +1,6 @@
 {
   "tabula": {
-    "version": "0.4.0",
+    "version": "0.5.0",
     "status": "active"
   },
   "partitions": {
@@ -1247,6 +1247,20 @@
       "status": "proposed",
       "introduced_by": "ADR-0090 (proposed); the browser IDE of one person on one application, an ephemeral environment",
       "example": "ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/devbench/dvb-01jg5a1b2c3d4e5t"
+    },
+    {
+      "namespace": "veloce",
+      "type": "operation",
+      "id_form": "eri",
+      "eri_prefix": "op",
+      "shape": "operation",
+      "patterns": [
+        "E7"
+      ],
+      "lifecycle": "shared",
+      "status": "proposed",
+      "introduced_by": "ADR-0090 (proposed) D9; Doc 73-07 (the Hub's Operation shape)",
+      "example": "ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/operation/op-01jg5a1b2c3d4e5y"
     },
     {
       "namespace": "arca",
