@@ -1,0 +1,59 @@
+# The lifecycle of every resource (ADR-0057 D3; Doc 73-12 §3).
+#
+# One shared top-level `state` for every type, so the inventory, the events and the console treat every resource
+# alike. A type that needs more says so with a per-type `phase`, declared here as a profile and mapped onto the
+# shared states. A phase never becomes a new top-level state. Drift is a reconciliation finding, never a state.
+# Health is computed and orthogonal (HEALTHY, DEGRADED, UNREACHABLE), never a state either.
+
+states: [PENDING, CREATING, ACTIVE, UPDATING, DELETING, DELETED, FAILED]
+
+profiles:
+  - name: shared
+    status: active
+    introduced_by: ADR-0057 D3
+    phases: []
+
+  # Doc 77 §5's Spoke states read as phases of the shared states (Doc 82 §4 ruling 4). The mapping is proposed for
+  # the data architect to confirm; until then Doc 77 §5 and the Spoke contract keep their wording.
+  - name: spoke
+    status: proposed
+    introduced_by: Doc 82 §4 ruling 4 (mapping proposed by Tabula 0.1)
+    phases:
+      - {phase: DECLARED, state: PENDING}
+      - {phase: PROVISIONING, state: CREATING}
+      - {phase: SUSPENDED, state: ACTIVE}
+      - {phase: DECOMMISSIONING, state: DELETING}
+      - {phase: RETAINED, state: DELETING, note: restorable}
+      - {phase: DECOMMISSIONED, state: DELETED}
+      - {phase: PURGED, state: DELETED, note: the record left every view}
+
+  # One attachment vocabulary for the whole platform (D154 Q4: DETACHED, never RELEASED).
+  - name: attachment
+    status: active
+    introduced_by: D154 Q4; Doc 82 CF57
+    phases:
+      - {phase: ATTACHING, state: CREATING}
+      - {phase: ATTACHED, state: ACTIVE}
+      - {phase: DETACHING, state: DELETING}
+      - {phase: DETACHED, state: DELETED}
+
+  # A production opening (ADR-0094, proposed). Its phase is computed from its evidence board, never written.
+  - name: exposure
+    status: proposed
+    introduced_by: ADR-0094 (proposed)
+    phases:
+      - {phase: BLOCKED, state: PENDING, note: 'content not delivered, or a blocking requirement open'}
+      - {phase: READY, state: PENDING, note: every blocking requirement passed or attested; end date valid}
+      - {phase: OPEN, state: ACTIVE}
+      - {phase: RESTRICTED, state: ACTIVE, note: an after-opening requirement is overdue; audience reduced}
+      - {phase: CLOSED, state: DELETED, note: end of exposure reached or closed; the record stays}
+
+  # A DevBench, the browser IDE of one person on one application (ADR-0090, proposed).
+  - name: devbench
+    status: proposed
+    introduced_by: ADR-0090 (proposed)
+    phases:
+      - {phase: READY, state: ACTIVE}
+      - {phase: ASLEEP, state: ACTIVE, note: scaled to zero after 30 minutes idle}
+      - {phase: FROZEN, state: ACTIVE, note: frozen after 8 hours; woken on request}
+      - {phase: EXPIRED, state: DELETED, note: TTL reached (30 days unless renewed); home volume snapshot kept}

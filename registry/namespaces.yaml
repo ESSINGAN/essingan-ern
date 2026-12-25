@@ -1,0 +1,175 @@
+# The service namespaces of ESSINGAN: the `service` field of an ERN and the prefix of an IAM action
+# (<namespace>:<Action>). The list is closed (ADR-0051 D4): a new namespace lands here and in an ADR-0051
+# amendment in the same pull-request pair (ADR-0088).
+#
+# status:
+#   active       decided; the ERN library accepts it.
+#   provisional  in the library ahead of its ADR's acceptance, served behind a feature flag; the library accepts it.
+#   proposed     written in a proposed decision; the library refuses it until the decision is taken and the
+#                status moves to active.
+#   deprecated   no new resource; kept for ever, never reused with another meaning.
+# planes: where the owning brick runs (hub, spoke). owner: the brick that owns the resources and authorizes them.
+
+namespaces:
+  - name: account
+    owner: management-api
+    planes: [hub]
+    status: active
+    owns: account, organizations, projects, operations, reconciliation findings
+    introduced_by: ADR-0051 D2
+
+  - name: iam
+    owner: iam
+    planes: [hub, spoke]
+    status: active
+    owns: users, groups, service accounts, agents, roles, policies, identity providers, MFA devices, credentials
+    introduced_by: ADR-0051 D2
+
+  - name: sts
+    owner: iam
+    planes: [hub, spoke]
+    status: active
+    owns: role sessions, federation tokens
+    introduced_by: ADR-0051 D2
+
+  - name: billing
+    owner: billing
+    planes: [hub]
+    status: active
+    owns: payment methods, invoices, subscriptions, statements, payouts
+    introduced_by: ADR-0051 D2
+
+  - name: scu
+    owner: scu
+    planes: [hub]
+    status: active
+    owns: estimates, orders, capacities, reports, order proposals
+    introduced_by: ADR-0051 D2
+
+  - name: spoke
+    owner: management-api
+    planes: [hub]
+    status: active
+    owns: Spokes, managed-platform tenancies, capacity attachments, approvals, support access grants
+    introduced_by: ADR-0051 D2; ADR-0075 D2
+
+  - name: stif
+    owner: stif
+    planes: [hub, spoke]
+    status: active
+    owns: targets, target credentials, landing zones, clusters
+    introduced_by: ADR-0051 D2
+
+  - name: lithos
+    owner: lithos
+    planes: [spoke]
+    status: active
+    owns: sites, virtual machines, volumes, networks, addresses, images
+    introduced_by: ADR-0051 D2
+
+  - name: arca
+    owner: arca
+    planes: [hub, spoke]
+    status: active
+    owns: database instances, databases, roles, bindings, backups, plans, operations
+    introduced_by: ADR-0051 D2
+
+  - name: veloce
+    owner: veloce
+    planes: [spoke]
+    status: active
+    owns: applications and their attached resources, environments, releases, exposures
+    introduced_by: ADR-0051 D2; application resources by ADR-0090 (proposed)
+
+  - name: specula
+    owner: specula
+    planes: [hub, spoke]
+    status: active
+    owns: dashboards, alert rules, metric streams
+    introduced_by: ADR-0051 D2
+
+  - name: sentis
+    owner: sentis
+    planes: [hub, spoke]
+    status: active
+    owns: scans, findings, evidence
+    introduced_by: ADR-0051 D2
+
+  - name: cno
+    owner: cno
+    planes: [hub, spoke]
+    status: active
+    owns: brick installations, operator sessions
+    introduced_by: ADR-0051 D2
+
+  - name: audit
+    owner: management-api
+    planes: [hub]
+    status: active
+    owns: audit events (moving to Sentis later, path unchanged)
+    introduced_by: ADR-0051 D8
+
+  - name: catalogue
+    owner: production-line
+    planes: [hub]
+    status: active
+    owns: artefacts, providers, capacities offered to Spokes, rooms, qualifications, certifications
+    introduced_by: ADR-0051 D2
+
+  - name: clavis
+    owner: clavis
+    planes: [hub, spoke]
+    status: active
+    owns: SCM connections, code-read grants, leases, trust bindings, signing keys, issuers, credential inventory entries, rotations, ceremonies
+    introduced_by: ADR-0051 D13
+
+  - name: officina
+    owner: officina
+    planes: [spoke]
+    status: active
+    owns: repositories, merge requests, packages, read grants
+    introduced_by: ADR-0051 D13
+
+  - name: partner
+    owner: management-api
+    planes: [hub]
+    status: provisional
+    owns: partner profiles, partner links, channel links, deal registrations, resale price lists
+    introduced_by: ADR-0086 D9 (proposed), served behind the partner feature
+
+  - name: partnerprogram
+    owner: management-api
+    planes: [hub]
+    status: provisional
+    owns: changes of the partner programme waiting for a second administrator
+    introduced_by: ADR-0086 (proposed), engineering review B3
+
+  # ADR-0051 amendment D15: proposed on 24 Dec (Doc 82 §4 ruling 1), accepted by the CEO on 25 Dec. Their bricks'
+  # ADRs (0091 to 0094) are still proposed; the namespaces are reserved and accepted now.
+  - name: limen
+    owner: limen
+    planes: [spoke]
+    status: active
+    owns: access policies, grants, access requests, access events of customer applications
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0091 (proposed)
+
+  - name: custos
+    owner: custos
+    planes: [hub, spoke]
+    status: active
+    owns: AI capabilities, mandates, tool-server registrations, measurement reports
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0092 (proposed)
+
+  - name: statio
+    owner: statio
+    planes: [hub]
+    status: active
+    owns: engagement requests, SLA clocks, accepted-work records
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec, `support` renamed `statio`); ADR-0093 (proposed)
+
+  - name: sce
+    owner: sce
+    planes: [hub, spoke]
+    status: active
+    owns: conformity processes, conformity steps, conformity artifacts, decisions of the SCE register
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0094 (proposed)

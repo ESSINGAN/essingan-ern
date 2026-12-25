@@ -1,0 +1,13 @@
+# ERI prefixes held by more than one resource type, found when the registry was first written, kept here until
+# they are settled (TAB-08). The list only shrinks: a new clash fails the check, and an entry whose clash is gone
+# fails it too, so the settled line is removed in the same pull request. Never add a line to let a new type in.
+
+exceptions:
+  - prefix: cred
+    types: [clavis/credential, iam/credential, stif/credential]
+    why: >-
+      IAM's service-account credential, STIF's target credential (Hub contract) and Clavis's credential inventory
+      entry (ADR-0074 D3, phase P2, not built) all carry cred-. The STIF target credential moves to a prefix of its
+      own (Doc 82 §4 ruling 3; tcr proposed, see its proposed_prefix); Clavis's entry is settled before its first
+      row is written.
+    to_settle_by: the ERN library owner and the data architect
