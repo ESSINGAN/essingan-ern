@@ -1,7 +1,7 @@
 # Tabula: the ESSINGAN ontology registry, its public identity core.
 #
 # Tabula is a standard and a registry, not a running brick: it has no service namespace, no database and no
-# runtime. This folder is its public core (ADR-0088, proposed): the partitions, the ERN patterns, the service
+# runtime. This folder is its public core (ADR-0088, accepted 25 Dec 2026): the partitions, the ERN patterns, the service
 # namespaces, the resource types with their ERI prefixes, and the shared lifecycle. Everything here is checked by
 # `make registry-check` and turned into code by `make registry` (registry/tool). Edit the YAML, never the
 # generated files.
@@ -11,9 +11,9 @@
 
 tabula:
   version: 0.2.0
-  # proposed: written by ADR-0088 (PROPOSED); the namespaces and types it lists are those already decided, each
-  # entry carrying its own status and the decision that introduced it.
-  status: proposed
+  # active: ADR-0088 accepted by the CEO on 25 Dec 2026. Each entry still carries its own status and the decision
+  # that introduced it.
+  status: active
 
 # The first field of an ERN (ADR-0051 D2, D11).
 partitions:

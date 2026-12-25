@@ -12,15 +12,19 @@ package brick
 	"catalogue" |
 	"clavis" |
 	"cno" |
+	"custos" |
 	"iam" |
+	"limen" |
 	"lithos" |
 	"officina" |
 	"partner" |
 	"partnerprogram" |
+	"sce" |
 	"scu" |
 	"sentis" |
 	"specula" |
 	"spoke" |
+	"statio" |
 	"stif" |
 	"sts" |
 	"veloce"

@@ -144,31 +144,32 @@ namespaces:
     owns: changes of the partner programme waiting for a second administrator
     introduced_by: ADR-0086 (proposed), engineering review B3
 
-  # Proposed on 24 Dec as ADR-0051 amendment D15, for the CEO to confirm; refused by the library until then.
+  # ADR-0051 amendment D15: proposed on 24 Dec (Doc 82 §4 ruling 1), accepted by the CEO on 25 Dec. Their bricks'
+  # ADRs (0091 to 0094) are still proposed; the namespaces are reserved and accepted now.
   - name: limen
     owner: limen
     planes: [spoke]
-    status: proposed
+    status: active
     owns: access policies, grants, access requests, access events of customer applications
-    introduced_by: ADR-0051 D15 (proposed); ADR-0091 (proposed)
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0091 (proposed)
 
   - name: custos
     owner: custos
     planes: [hub, spoke]
-    status: proposed
+    status: active
     owns: AI capabilities, mandates, tool-server registrations, measurement reports
-    introduced_by: ADR-0051 D15 (proposed); ADR-0092 (proposed)
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0092 (proposed)
 
   - name: statio
     owner: statio
     planes: [hub]
-    status: proposed
+    status: active
     owns: engagement requests, SLA clocks, accepted-work records
-    introduced_by: ADR-0051 D15 (proposed, `support` renamed `statio` by the CEO on 25 Dec); ADR-0093 (proposed)
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec, `support` renamed `statio`); ADR-0093 (proposed)
 
   - name: sce
     owner: sce
     planes: [hub, spoke]
-    status: proposed
+    status: active
     owns: conformity processes, conformity steps, conformity artifacts, decisions of the SCE register
-    introduced_by: ADR-0051 D15 (proposed); ADR-0094 (proposed)
+    introduced_by: ADR-0051 D15 (accepted by the CEO, 25 Dec); ADR-0094 (proposed)
