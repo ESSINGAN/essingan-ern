@@ -192,6 +192,10 @@ resource_types:
      introduced_by: "ADR-0090 (proposed); non-secret keys, attachable", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/config-set/cfs-01jg5a1b2c3d4e5j'}
   - {namespace: veloce, type: secret-binding, id_form: eri, eri_prefix: sbd, patterns: [E7], lifecycle: shared, status: proposed,
      introduced_by: "ADR-0090 (proposed); points to a Clavis secret, never holds its value", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/secret-binding/sbd-01jg5a1b2c3d4e5k'}
+  - {namespace: veloce, type: config-file, id_form: eri, eri_prefix: cff, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0104 (proposed); named configuration files mounted read-only, versioned, layered, attachable", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/config-file/cff-01jg5a1b2c3d4e5v'}
+  - {namespace: veloce, type: routing-policy, id_form: eri, eri_prefix: rtp, patterns: [E7], lifecycle: shared, status: proposed,
+     introduced_by: "ADR-0104 (proposed); typed traffic behaviour on routes (timeouts, retries, matching, split, CORS, limits), versioned, attachable", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/routing-policy/rtp-01jg5a1b2c3d4e5w'}
   - {namespace: veloce, type: connectivity-rule, id_form: eri, eri_prefix: cnr, patterns: [E7], lifecycle: shared, status: proposed,
      introduced_by: "ADR-0090 (proposed); default deny, an allowed flow", example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/connectivity-rule/cnr-01jg5a1b2c3d4e5m'}
   - {namespace: veloce, type: health-check, id_form: eri, eri_prefix: hck, patterns: [E8], parent: veloce/application,
@@ -201,12 +205,15 @@ resource_types:
      lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); publishes a component on a hostname", 
      example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/route/rte-01jg5a1b2c3d4e5p'}
   - {namespace: veloce, type: attachment, id_form: eri, eri_prefix: ra, patterns: [E8], parent: veloce/application,
-     attaches: {from: [veloce/config-set, veloce/secret-binding, veloce/connectivity-rule, arca/instance], to: [veloce/application]},
-     lifecycle: attachment, status: proposed, introduced_by: "ADR-0090 (proposed); per environment, reversible (AT-1 to AT-8)",
+     attaches: {from: [veloce/config-set, veloce/config-file, veloce/secret-binding, veloce/routing-policy, veloce/connectivity-rule, arca/instance], to: [veloce/application]},
+     lifecycle: attachment, status: proposed, introduced_by: "ADR-0090 (proposed); per environment, reversible (AT-1 to AT-8); per component and version-pinned (ADR-0104, proposed, AT-9 to AT-13)",
      example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/attachment/ra-01jg5a1b2c3d4e5q'}
   - {namespace: veloce, type: release, id_form: eri, eri_prefix: rel, patterns: [E8], parent: veloce/application,
      lifecycle: shared, status: proposed, introduced_by: "ADR-0090 (proposed); a version, its component digests, signed SBOM and source commit; immutable", 
      example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/release/rel-01jg5a1b2c3d4e5r'}
+  - {namespace: veloce, type: promotion, id_form: eri, eri_prefix: prm, patterns: [E8], parent: veloce/application,
+     lifecycle: promotion, status: proposed, introduced_by: "Doc 89 §5 (proposed); a release or configuration versions moved into one environment, its gate board computed",
+     example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/promotion/prm-01jg5a1b2c3d4e5x'}
   - {namespace: veloce, type: exposure, id_form: eri, eri_prefix: exp, patterns: [E8], parent: veloce/application,
      lifecycle: exposure, status: proposed, introduced_by: "ADR-0090 (proposed); ADR-0094: the production opening of a release, its phase computed", 
      example: 'ern:essingan:veloce::482019375521:o-01jd2v8k4m7q9x3a/p-01jf3w9n5r8t2y6b/application/app-01jg5a1b2c3d4e5f/exposure/exp-01jg5a1b2c3d4e5s'}
