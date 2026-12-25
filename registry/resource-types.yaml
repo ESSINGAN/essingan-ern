@@ -116,6 +116,9 @@ resource_types:
   - {namespace: scu, type: order-proposal, id_form: eri, eri_prefix: opr, patterns: [E2], lifecycle: shared,
      status: provisional, introduced_by: ADR-0086 D9 (proposed),
      example: 'ern:essingan:scu::482019375521:order-proposal/opr-01jfk9m3n5p7q8r2'}
+  - {namespace: scu, type: engineering-close, id_form: eri, eri_prefix: ecl, patterns: [E2], lifecycle: shared,
+     status: proposed, introduced_by: ADR-0093 D4 (proposed; one close record per ENGINEERING capacity and month),
+     example: 'ern:essingan:scu::482019375521:engineering-close/ecl-01jkq3v7x9z2b4d6'}
 
   # ── spoke ──────────────────────────────────────────────────────────────────────────────────────────────────
   - {namespace: spoke, type: spoke, id_form: eri, eri_prefix: spk, patterns: [E11], lifecycle: spoke,
@@ -334,6 +337,11 @@ resource_types:
   - {namespace: clavis, type: ceremony, id_form: eri, eri_prefix: cer, patterns: [E2], lifecycle: shared,
      status: active, introduced_by: ADR-0074 D3,
      example: 'ern:essingan:clavis::482019375521:ceremony/cer-01jg0a1b2c3d4e5z'}
+
+  # ── statio (ADR-0093, proposed: the engagement desk) ─────────────────────────────────────────────────────────
+  - {namespace: statio, type: request, id_form: eri, eri_prefix: req, patterns: [E2], lifecycle: shared,
+     status: proposed, introduced_by: ADR-0093 D3 (proposed; the evidence of an ENGINEERING close),
+     example: 'ern:essingan:statio::482019375521:request/req-01jkp2t6w8y1a3c5'}
 
   # ── officina ───────────────────────────────────────────────────────────────────────────────────────────────
   - {namespace: officina, type: repository, id_form: eri, eri_prefix: repo, patterns: [E6], lifecycle: shared,
